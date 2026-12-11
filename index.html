@@ -61,8 +61,8 @@
   }
   @media (prefers-reduced-motion: reduce) { .file-btn { animation: none; } }
 
-  .card { margin: 16px 18px; background: #151827; border: 1px solid #232840; border-radius: 16px; padding: 14px; }
-  .section-label { font-size: 16.5px; font-weight: 800; margin: 20px 18px 10px; color: #f0f1f6; display:flex; align-items:center; gap:7px; letter-spacing: 0.01em; }
+  .card { margin: 10px 14px; background: #151827; border: 1px solid #232840; border-radius: 15px; padding: 12px; }
+  .section-label { font-size: 15px; font-weight: 800; margin: 14px 14px 8px; color: #f0f1f6; display:flex; align-items:center; gap:7px; }
 
   .wave-wrap { position: relative; }
   .playhead-line {
@@ -70,7 +70,7 @@
     background: #fff; box-shadow: 0 0 6px rgba(255,255,255,0.8);
     pointer-events: none; display: none;
   }
-  .seek-row { position: relative; margin-top: 14px; height: 44px; display: flex; align-items: center; }
+  .seek-row { position: relative; margin-top: 6px; height: 36px; display: flex; align-items: center; }
   .seek-track {
     position: absolute; left: 0; right: 0; height: 5px; border-radius: 999px;
     background: #232840; pointer-events: none;
@@ -80,42 +80,57 @@
     background: linear-gradient(90deg, #ff6ec7, #a78bfa); border-radius: 999px; pointer-events: none;
   }
   .seek-row input[type=range] {
-    position: relative; z-index: 2; width: 100%; height: 44px; margin: 0;
+    position: relative; z-index: 2; width: 100%; height: 36px; margin: 0;
     -webkit-appearance: none; appearance: none; background: transparent;
   }
-  .seek-row input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 44px; }
-  .seek-row input[type=range]::-moz-range-track { background: transparent; height: 44px; }
+  .seek-row input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 36px; }
+  .seek-row input[type=range]::-moz-range-track { background: transparent; height: 36px; }
   .seek-row input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
-    background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6); margin-top: 8px;
+    -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6); margin-top: 6px;
   }
   .seek-row input[type=range]::-moz-range-thumb {
-    width: 28px; height: 28px; border-radius: 50%; background: #fff; border: none;
+    width: 24px; height: 24px; border-radius: 50%; background: #fff; border: none;
     box-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
   .seek-time {
     display: flex; justify-content: space-between; font-size: 10.5px;
-    color: #9096a8; margin-top: 2px; font-variant-numeric: tabular-nums;
+    color: #9096a8; margin-top: 0; font-variant-numeric: tabular-nums;
   }
   .song-header {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #232840;
+    margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid #232840;
   }
   .song-title {
     font-size: 13.5px; font-weight: 800; color: #f0f1f6;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
   }
   .song-meta {
-    font-size: 11px; font-weight: 700; color: #9096a8; flex-shrink: 0;
+    font-size: 11px; font-weight: 700; color: #ff8ad1; flex-shrink: 0;
     font-variant-numeric: tabular-nums;
   }
-  .jump-row { display: flex; gap: 8px; margin-top: 8px; }
-  .jump-row button {
-    flex: 1; min-height: 40px; border-radius: 10px;
+  .ctrl-bar { display: flex; gap: 6px; margin-top: 8px; }
+  .ctrl-bar button {
+    flex: 1; min-height: 38px; padding: 6px 8px; border-radius: 10px;
     border: 1px solid #2a3050; background: #0e1120; color: #cfd2dd;
-    font-size: 13px; font-weight: 800;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap;
   }
-  .jump-row button:active { background: #232840; color: #fff; }
+  .ctrl-bar button:active { background: #232840; color: #fff; }
+  .ctrl-bar .compare-btn {
+    flex: 1.45; margin-top: 0; min-height: 38px; padding: 6px 8px; font-size: 12px;
+    background: #1a1f36; border-color: #3a4270;
+  }
+  .ctrl-bar .compare-btn.on { background: #b34700; border-color: transparent; color: #fff4e6; }
+  .tap-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+    background: #12131f; border: 1px solid #232840; font-size: 12px; color: #cfd2dd;
+  }
+  .tap-bar b { color: #ff8ad1; }
+  .tap-clear-btn {
+    flex-shrink: 0; border: 1px solid #303756; background: #1c2138; color: #b6bccf;
+    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800;
+  }
   .loading-box {
     margin: 18px auto 0; max-width: 320px; padding: 14px 16px; border-radius: 14px;
     background: #151827; border: 1px solid #3a4270; color: #7de3a8;
@@ -128,22 +143,13 @@
     animation: tapFlash 0.4s ease-out forwards;
   }
   @keyframes tapFlash { from { opacity: 0.9; transform: scaleY(1); } to { opacity: 0; transform: scaleY(1.15); } }
-  canvas#wave { width: 100%; height: 220px; display: block; border-radius: 8px; touch-action: pan-y pinch-zoom; }
-  .time-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: #6d738a; margin-top: 8px; }
-  .compare-btn {
-    width: 100%; box-sizing: border-box; margin-top: 10px; min-height: 48px;
-    padding: 13px 14px; border-radius: 12px;
-    border: 1px solid #2a3050; background: #151827; color: #cfd2dd;
-    font-size: 13.5px; font-weight: 700;
-  }
-  .compare-btn.on { background: #b34700; border-color: transparent; color: #fff4e6; }
+  canvas#wave { width: 100%; height: 132px; display: block; border-radius: 8px; touch-action: pan-y pinch-zoom; }
+  .time-labels { display: flex; justify-content: space-between; font-size: 10px; color: #6d738a; margin-top: 4px; }
   .compare-note {
-    margin-top: 8px; padding: 9px 12px; border-radius: 10px;
+    margin-top: 6px; padding: 6px 10px; border-radius: 9px;
     background: #2a1408; border: 1px solid #5c3312; color: #ffb37a;
-    font-size: 12px; font-weight: 700; text-align: center;
+    font-size: 11.5px; font-weight: 700; text-align: center;
   }
-  .tap-hint { font-size: 13px; color: #cfd2dd; margin-top: 10px; text-align: center; background: #12131f; border: 1px solid #232840; border-radius: 10px; padding: 9px 10px; }
-  .tap-hint b { color: #ff8ad1; }
 
   .time-inputs { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .time-box { flex: 1; background: #0e1120; border: 1px solid #2a3050; border-radius: 10px; padding: 8px 10px; text-align: center; }
@@ -192,106 +198,61 @@
   }
   .fade-row .fade-label span:last-child { color: #ff8ad1; font-variant-numeric: tabular-nums; }
   .btn-cut { background: #4a1220 !important; color: #ffb3c4 !important; flex: 0.75; }
-  .step-tabs { display: flex; gap: 6px; margin: 14px 18px 12px; }
+  .step-tabs { display: flex; gap: 6px; margin: 10px 14px 10px; }
   .step-tabs button {
-    flex: 1; min-height: 44px; padding: 6px 4px; border-radius: 11px;
+    flex: 1; min-height: 42px; padding: 6px 4px; border-radius: 11px;
     border: 1px solid #232840; background: #151827; color: #8b91a8;
-    font-size: 11.5px; font-weight: 800; line-height: 1.3;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 12px; font-weight: 800; line-height: 1.2;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
   }
-  .step-tabs button .st-num { font-size: 10px; opacity: 0.78; }
   .step-tabs button.done { border-color: #2c6b41; background: #102619; color: #9ce8b4; }
   .step-tabs button.now {
     background: linear-gradient(90deg, #ff6ec7, #a78bfa); color: #12081a; border-color: transparent;
   }
-  .step-tabs button.now .st-num { opacity: 0.85; }
-  .quick-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
   .quick-row button {
-    flex: 1; min-height: 50px; padding: 8px 8px; border-radius: 12px;
+    flex: 1; min-height: 48px; padding: 8px 6px; border-radius: 12px;
     border: 1px solid #3a4270; background: #191e36; color: #e2e4f0;
-    font-size: 12px; font-weight: 800; line-height: 1.35;
+    font-size: 12px; font-weight: 800; line-height: 1.3;
   }
   .quick-row button small { display: block; font-size: 10px; font-weight: 700; color: #9aa2be; margin-top: 2px; }
   .quick-row button:active { background: #2c3563; }
-  .pending-note {
-    margin-top: 10px; padding: 8px 10px; border-radius: 10px;
-    background: #2a1d08; border: 1px solid #7a5214; color: #ffd48a;
-    font-size: 12px; font-weight: 800; text-align: center;
+  .fine-details, .subtle-details {
+    margin-top: 10px; border-radius: 11px; border: 1px solid #232840; background: #101322;
   }
-  .apply-btn.pending {
-    box-shadow: 0 0 0 2px #ffb3e2, 0 6px 20px rgba(255,110,199,0.45);
+  .fine-details > summary, .subtle-details > summary {
+    list-style: none; cursor: pointer; padding: 10px 12px;
+    font-size: 12px; font-weight: 700; color: #9ea5bd;
+    display: flex; align-items: center; justify-content: space-between;
   }
+  .fine-details > summary::-webkit-details-marker,
+  .subtle-details > summary::-webkit-details-marker { display: none; }
+  .fine-details > summary::after, .subtle-details > summary::after { content: '▾'; font-size: 12px; opacity: 0.7; }
+  .fine-details[open] > summary::after, .subtle-details[open] > summary::after { content: '▴'; }
+  .fine-body { padding: 4px 10px 10px; }
+  .subtle-body { padding: 2px 12px 10px; }
   .export-choice.recommended { border-color: #3f9c62; background: #102118; }
   .rec-tag {
     display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
     background: #22c55e; color: #06210f; font-size: 10.5px; font-weight: 900; vertical-align: 1px;
   }
-  .step-q {
-    margin: 0 18px 10px; font-size: 19px; font-weight: 800; color: #f0f1f6;
-    line-height: 1.5; letter-spacing: 0.01em;
-  }
-  .step-q .n {
-    display: inline-block; background: #232840; color: #ffb3e2;
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
-    padding: 4px 11px; border-radius: 999px; margin-right: 9px; vertical-align: 3px;
-  }
-  .scope-toggle { display: flex; gap: 8px; margin: 0 18px 10px; }
+  .scope-toggle { display: flex; gap: 6px; margin: 0 14px 8px; }
   .scope-toggle button {
-    flex: 1; min-height: 60px; padding: 9px 8px; border-radius: 13px;
+    flex: 1; min-height: 42px; padding: 8px 8px; border-radius: 11px;
     border: 1px solid #2a3050; background: #0e1120; color: #8b91a8;
-    font-size: 12px; font-weight: 700; line-height: 1.45;
+    font-size: 13px; font-weight: 800;
   }
-  .scope-toggle button b { display: block; font-size: 14.5px; margin-bottom: 2px; }
-  .scope-toggle button small { font-size: 10.5px; opacity: 0.75; font-weight: 700; }
   .scope-toggle button.active {
-    background: linear-gradient(90deg, #ff6ec7, #a78bfa); color: #12081a; border-color: transparent;
+    background: #2b3259; color: #fff; border-color: #6d78b8;
   }
-  .scope-toggle button.active small { opacity: 0.68; }
-  .step-nav { display: flex; gap: 8px; margin: 10px 18px 0; }
-
-  /* 「使う / 使わない」の二択。まずこれだけを見せる */
-  .step-ask { display: flex; flex-direction: column; gap: 10px; margin: 0 18px; }
-  .step-ask .use-btn {
-    width: 100%; min-height: 68px; padding: 14px; border-radius: 15px; border: none;
-    background: linear-gradient(90deg, #ff6ec7, #a78bfa); color: #12081a;
-    font-size: 17px; font-weight: 800; line-height: 1.4;
+  .global-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
   }
-  .step-ask .use-btn small { display: block; font-size: 11.5px; font-weight: 700; opacity: 0.7; margin-top: 3px; }
-  .step-ask .skip-btn {
-    width: 100%; min-height: 56px; padding: 12px; border-radius: 14px;
-    border: 1px solid #2a3050; background: #151827; color: #9096a8;
-    font-size: 14.5px; font-weight: 800;
-  }
-  .step-ask .skip-btn.done { background: #14361f; color: #9ce8b4; border-color: #2c6b41; }
-
-  /* 「使う」を押したときに最初に出る案内 */
-  .step-guide {
-    display: flex; gap: 10px; align-items: flex-start;
-    margin: 0 0 12px; padding: 12px 13px; border-radius: 12px;
-    background: linear-gradient(90deg, rgba(255,110,199,0.13), rgba(167,139,250,0.10));
-    border: 1px solid #3a4270; color: #f0f1f6;
-    font-size: 14px; font-weight: 700; line-height: 1.6;
-  }
-  .step-guide .num {
-    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 999px;
-    background: #ff6ec7; color: #12081a; font-size: 13px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; margin-top: 1px;
-  }
-  .step-guide b { color: #ffb3e2; }
-  .step-guide small { display: block; font-size: 12px; font-weight: 700; color: #9096a8; margin-top: 3px; }
-
-  .step-cancel {
-    min-height: 48px; margin: 10px 18px 0; width: calc(100% - 36px);
-    border-radius: 13px; border: 1px solid #2a3050; background: #151827;
-    color: #9096a8; font-size: 13.5px; font-weight: 800;
-  }
-  .step-nav button {
-    min-height: 52px; padding: 12px 10px; border-radius: 13px;
-    font-size: 14px; font-weight: 800; border: 1px solid #2a3050;
-  }
-  .step-nav .nav-back, .step-nav .nav-home { flex: 0.8; background: #151827; color: #9096a8; }
-  .step-nav .nav-next { flex: 1.3; background: #1d2340; color: #cfd2dd; border-color: #3a4270; }
-  .step-nav .nav-next.done { background: #14361f; color: #9ce8b4; border-color: #2c6b41; }
+  .global-head .global-toggle { margin-bottom: 0; width: 148px; flex-shrink: 0; }
+  .global-head .name { font-size: 14px; font-weight: 800; color: #f0f1f6; text-align: right; }
+  .global-head .name b { color: #ff8ad1; }
+  .empty-btn-row { display: flex; gap: 8px; width: 100%; }
+  .empty-btn-row .share-btn { flex: 1; padding: 10px 8px; font-size: 12px; }
   .step-tip {
     margin-top: 12px; font-size: 12px; color: #9096a8; line-height: 1.7;
     background: #12131f; border: 1px solid #232840; border-radius: 10px; padding: 10px 12px;
@@ -326,7 +287,8 @@
   }
   .apply-btn:disabled { opacity: 0.4; }
 
-  .applied-list { margin: 0 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .applied-list { margin: 0 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .applied-list:empty { display: none; }
   .chip { display: flex; align-items: center; justify-content: space-between; background: #151827; border: 1px solid #232840; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; }
   .chip .txt { color: #d7d9e6; } .chip .txt b { color: #ff8ad1; }
   .chip .x { color: #9096a8; font-size: 18px; min-width: 44px; height: 44px; margin: -12px -8px -12px 0; background: none; border: none; }
@@ -340,7 +302,7 @@
   .global-toggle button.active[data-dir="fast"] { background: #b34700; color: #ffd9b0; }
 
 
-  .status-bar { margin: 0 18px 16px; font-size: 12.5px; color: #7de3a8; display: none; align-items: center; gap: 8px; }
+  .status-bar { margin: 0 14px 10px; font-size: 12.5px; color: #7de3a8; display: none; align-items: center; gap: 8px; }
   .status-bar.show { display: flex; }
   .spinner { width: 14px; height: 14px; border: 2px solid #1e2333; border-top-color: #7de3a8; border-radius: 50%; animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -360,11 +322,11 @@
   .btn-reset.armed { background: #7a1c2e; color: #ffd7e3; }
   .btn-reset:disabled { opacity: 0.4; }
 
-  .pitch-note { display: flex; align-items: center; gap: 6px; margin: 0 18px 10px; font-size: 11.5px; color: #7de3a8; }
+  .pitch-note { display: flex; align-items: center; gap: 6px; margin: 4px 14px 8px; font-size: 11px; color: #7de3a8; }
   .copyright-note {
-    margin: 0 18px 90px; padding: 10px 12px;
+    margin: 0 14px 88px; padding: 9px 11px;
     background: #16130d; border: 1px solid #3d3420; border-radius: 10px;
-    font-size: 11px; color: #b8a878; line-height: 1.7;
+    font-size: 10.5px; color: #b8a878; line-height: 1.65;
   }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
 
@@ -467,12 +429,12 @@
   @media (orientation: landscape) {
     .app { max-width: 680px; }
     .empty-state { padding: 24px 24px; }
-    .card { padding: 10px 14px; margin: 10px 18px; }
-    canvas#wave { height: 130px; }
-    .section-label { margin: 10px 18px 6px; }
-    .copyright-note { margin: 0 18px 84px; }
+    .card { padding: 10px 14px; margin: 8px 14px; }
+    canvas#wave { height: 105px; }
+    .section-label { margin: 10px 14px 6px; }
+    .copyright-note { margin: 0 14px 82px; }
     .footer-bar { padding: 8px 18px calc(8px + env(safe-area-inset-bottom)); }
-    .applied-list { margin: 0 18px 10px; }
+    .applied-list { margin: 0 14px 10px; }
   }
   @media (orientation: landscape) and (max-height: 420px) {
     .header { padding: 8px 18px 6px; }
@@ -486,7 +448,7 @@
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <span class="subtitle">テンポチェンジャー <span style="opacity:0.5;">· v47</span></span>
+      <span class="subtitle">テンポチェンジャー <span style="opacity:0.5;">· v48</span></span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
       <button class="help-btn" id="helpBtn">?</button>
     </div>
@@ -500,22 +462,14 @@
       </div>
       <div class="help-body">
         <div class="help-step">
-          <div class="help-step-title">📖 上のタブでいつでも移動できます</div>
-          <p><b>①速さ → ②カット → ③フェード → ④保存</b>の順番に進むだけ！使わないステップは上のタブや「使わない・次へ ▶」で飛ばせます。変更が終わったらどの画面からでも下の<b>「💾 保存する」</b>を押せます✨</p>
+          <div class="help-step-title">📖 かんたん3ステップ</div>
+          <p>1. 曲を選ぶ → 2. <b>3% / 5% / 8% / 10% / 15%</b> をタップ（自動で反映！）→ 3. <b>「▶ 再生確認」</b>で聴いて<b>「💾 保存する」</b>だけ✨<br>
+          カットやフェードを使いたいときだけ、上のタブ（<b>速さ・カット・フェード・確認</b>）を切り替えてください。</p>
         </div>
         <div class="help-step">
-          <div class="help-step-title">1️⃣ 曲を読み込む 📂</div>
-          <p>「曲のファイルを選ぶ」から、スマホの中の曲を選んでください。MP3・WAV・M4AなどOK🎵</p>
-        </div>
-        <div class="help-step">
-          <div class="help-step-title">2️⃣ スピードを変えますか? ⏩</div>
-          <p>まず <b>🌍 曲全体</b> か <b>✂️ 区間だけ</b> を選びます。<br>
-          <b>🌍 曲全体</b>…曲まるごとのテンポを変えます。<b>3% / 5% / 8% / 10% / 15%</b> のボタンを押すだけ。デッキのピッチと同じ感覚です🎚️<br>
-          <b>✂️ 区間だけ</b>…曲の一部だけ変えます。区間の決め方は👇<br>
-          　👆 波形をタップ（1回目=開始、2回目=終了）でだいたいの位置<br>
-          　🎧 <b>「▶ 再生確認」で聴きながら</b>「⏱ 再生バーの位置で開始に」を押すのが一番正確<br>
-          　🔧 <b>−0.1 / +0.1</b> で細かく追い込む（押しっぱなしで連続）<br>
-          どちらも<b>何回でも重ねられます</b>。全体を5%遅く＋サビだけさらに10%遅く、といった使い方もOK🎯</p>
+          <div class="help-step-title">⏩ 速さ（曲全体 / 一部の区間）</div>
+          <p><b>🌍 曲全体</b>…<b>元 / 3% / 5% / 8% / 10% / 15%</b> を押すだけで即反映されます。スライダーも指を離すとすぐ反映されます🎚️<br>
+          <b>✂️ 一部の区間</b>…波形をタップ（1回目=開始、2回目=終了）して適用。0.1秒単位の細かい調整や「再生位置でセット」は下の<b>「🔧 細かく調整」</b>から開けます。</p>
         </div>
         <div class="help-step">
           <div class="help-step-title">3️⃣ 区間だけカットしますか? ✂️</div>
@@ -577,13 +531,20 @@
     </div>
 
     <div class="empty-extras">
-      <label class="mono-toggle-row">
-        <input type="checkbox" id="monoModeToggle">
-        <span>🔋 省メモリモード(長い曲・古いスマホ向け。音はモノラルになります)</span>
-      </label>
-      <button class="share-btn" id="shareBtn">📤 このアプリを友達に共有</button>
-      <button class="share-btn" id="a2hsBtn">📱 ホーム画面にアプリとして追加</button>
-      <div class="offline-badge hidden" id="offlineBadge">✈️ オフライン対応ずみ<br>電波がない場所でもこのまま使えます</div>
+      <div class="empty-btn-row">
+        <button class="share-btn" id="shareBtn">📤 友達に共有</button>
+        <button class="share-btn" id="a2hsBtn">📱 ホームに追加</button>
+      </div>
+      <details class="subtle-details" id="monoDetails">
+        <summary>⚙️ 長い曲・古いスマホ向け設定</summary>
+        <div class="subtle-body">
+          <label class="mono-toggle-row" style="border:none;padding:4px 0;background:transparent;">
+            <input type="checkbox" id="monoModeToggle">
+            <span>🔋 省メモリモード（処理が重い時にON。音はモノラルになります）</span>
+          </label>
+        </div>
+      </details>
+      <div class="offline-badge hidden" id="offlineBadge">✈️ オフライン対応ずみ・電波なしでも使えます</div>
     </div>
   </div>
 
@@ -627,14 +588,16 @@
         <input type="range" id="seekBar" min="0" max="1000" value="0" step="10">
       </div>
       <div class="seek-time" id="seekTimeLabel">0:00.0 / 0:00.0</div>
-      <div class="jump-row">
+      <div class="ctrl-bar">
         <button id="jumpBackBtn" data-jump="-3">↺ −3秒</button>
         <button id="jumpFwdBtn" data-jump="3">＋3秒 ↻</button>
+        <button class="compare-btn hidden" id="compareBtn">🔄 元の音と比較</button>
       </div>
-      <button class="compare-btn hidden" id="compareBtn">🔄 変更前の音と聴き比べる</button>
-      <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生しています</div>
-      <div class="tap-hint hidden" id="tapHint">👆 上の波形をタップして <b id="tapHintTarget">開始位置</b> を決めてください</div>
-      <button class="apply-btn hidden" id="resetSelectionBtn" style="margin-top:8px;background:#232840;color:#9096a8;">選択をやり直す</button>
+      <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生中</div>
+      <div class="tap-bar hidden" id="tapHint">
+        <span>👆 波形をタップして <b id="tapHintTarget">開始位置</b> を選ぶ</span>
+        <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
+      </div>
     </div>
 
     <div class="step-tabs" id="stepBar"></div>
@@ -659,47 +622,43 @@
           </div>
         </div>
       </div>
-      <div class="cue-row">
-        <button data-cue="start"><b>⏱ 再生バーの位置で開始に</b><small>聴きながら押す</small></button>
-        <button data-cue="end"><b>⏱ 再生バーの位置で終了に</b><small>聴きながら押す</small></button>
+      <div class="cue-row" style="margin-bottom:0;">
+        <button data-cue="start"><b>⏱ 再生位置を開始に</b><small>聴きながら押す</small></button>
+        <button data-cue="end"><b>⏱ 再生位置を終了に</b><small>聴きながら押す</small></button>
       </div>
     </div>
 
     <div class="step-card hidden" id="step2">
-      <div class="step-q"><span class="n">STEP 2</span>⏩ スピードを<br>変えますか？</div>
-
-      <div class="step-ask" id="ask2">
-        <button class="use-btn" data-use="2">⏩ スピードを変える<small>曲全体でも、一部の区間だけでもOK</small></button>
-        <button class="skip-btn" data-goto="3">使わない・次へ ▶</button>
-      </div>
-
-      <div class="step-body hidden" id="body2">
-      <div class="step-guide" id="guide2"></div>
       <div class="scope-toggle" id="scopeToggle">
-        <button data-scope="global" class="active"><b>🌍 曲全体</b><small>まるごと変える</small></button>
-        <button data-scope="region"><b>✂️ 区間だけ</b><small>一部だけ変える</small></button>
+        <button data-scope="global" class="active">🌍 曲全体</button>
+        <button data-scope="region">✂️ 一部の区間</button>
       </div>
 
       <div class="card" id="scopeGlobal">
-        <div class="global-toggle" id="globalToggle">
-          <button class="active slow" data-dir="slow">遅く</button>
-          <button data-dir="fast">速く</button>
+        <div class="global-head">
+          <div class="global-toggle" id="globalToggle">
+            <button class="active slow" data-dir="slow">遅く</button>
+            <button data-dir="fast">速く</button>
+          </div>
+          <span class="name" id="globalLabel">元の速さ</span>
         </div>
-        <div class="global-row"><span class="name" id="globalLabel">全体を 5% 遅くする</span></div>
-        <input type="range" id="globalPct" min="1" max="16" value="5">
-        <div class="pct-presets" data-presets="global">
+        <div class="pct-presets" data-presets="global" style="margin-top:0;margin-bottom:10px;">
+          <button data-v="0" class="active">元</button>
           <button data-v="3">3%</button><button data-v="5">5%</button>
           <button data-v="8">8%</button><button data-v="10">10%</button><button data-v="15">15%</button>
         </div>
-        <label class="pct-extend"><input type="checkbox" data-extend="global">
-          <span>16%より大きく変えたい(最大50%まで)</span></label>
-        <div class="len-preview" id="globalPreview"></div>
-        <div class="pending-note hidden" id="globalPendingNote">👇 下のボタンを押すと、この速さに変わります</div>
-        <button class="apply-btn" id="applyGlobalBtn">✨ 曲全体に適用する</button>
+        <input type="range" id="globalPct" min="0" max="16" value="0">
+        <div class="len-preview" id="globalPreview" style="margin-top:8px;"></div>
+        <details class="subtle-details" id="globalExtendDetails">
+          <summary>⚙️ 16%より大きく変える（最大50%）</summary>
+          <div class="subtle-body">
+            <label class="pct-extend" style="margin-top:2px;"><input type="checkbox" data-extend="global">
+              <span>最大50%まで広げる（音が不自然になることがあります）</span></label>
+          </div>
+        </details>
       </div>
 
       <div class="card hidden" id="scopeRegion">
-        <div class="step-slot" data-slot="2"></div>
         <div class="pct-row">
           <div class="pct-toggle" id="regionToggle">
             <button class="active slow" data-dir="slow">遅く</button>
@@ -712,91 +671,59 @@
           <button data-v="3">3%</button><button data-v="5">5%</button>
           <button data-v="8">8%</button><button data-v="10">10%</button><button data-v="15">15%</button>
         </div>
-        <label class="pct-extend"><input type="checkbox" data-extend="region">
-          <span>16%より大きく変えたい(最大50%まで)</span></label>
         <div class="len-preview" id="regionPreview"></div>
-        <button class="apply-btn" id="applyRegionBtn">この区間に適用</button>
-      </div>
-
-      <button class="step-cancel" data-cancel="2">↩︎ やっぱり使わない</button>
-      </div>
-
-      <div class="step-nav">
-        <button class="nav-home" id="navHome2">◀ 曲を選び直す</button>
-        <button class="nav-next" data-goto="3">次へ ▶</button>
+        <button class="apply-btn" id="applyRegionBtn">✨ この区間に適用</button>
+        <details class="fine-details" data-fine="2">
+          <summary><span class="fine-lbl">🔧 0.1秒単位で細かく調整・再生位置からセット</span></summary>
+          <div class="fine-body"><div class="step-slot" data-slot="2"></div></div>
+        </details>
+        <details class="subtle-details" id="regionExtendDetails">
+          <summary>⚙️ 16%より大きく変える（最大50%）</summary>
+          <div class="subtle-body">
+            <label class="pct-extend" style="margin-top:2px;"><input type="checkbox" data-extend="region">
+              <span>最大50%まで広げる（音が不自然になることがあります）</span></label>
+          </div>
+        </details>
       </div>
     </div>
 
     <div class="step-card hidden" id="step3">
-      <div class="step-q"><span class="n">STEP 3</span>✂️ 区間だけ<br>カットしますか？</div>
-
-      <div class="step-ask" id="ask3">
-        <button class="use-btn" data-use="3">✂️ いらない部分をカットする<small>イントロや後奏を切って短くできます</small></button>
-        <button class="skip-btn" data-goto="4">使わない・次へ ▶</button>
-      </div>
-
-      <div class="step-body hidden" id="body3">
       <div class="card">
-        <div class="step-guide" id="guide3"></div>
         <div class="quick-row">
-          <button id="quickCutBeforeBtn" data-quick-cut="before">◀ 再生位置より前をカット<small>イントロをまるごと消す</small></button>
-          <button id="quickCutAfterBtn" data-quick-cut="after">再生位置より後をカット ▶<small>後奏をまるごと消す</small></button>
+          <button id="quickCutBeforeBtn" data-quick-cut="before">◀ 今より前をカット<small>イントロ消し</small></button>
+          <button id="quickCutAfterBtn" data-quick-cut="after">今より後をカット ▶<small>後奏消し</small></button>
         </div>
-        <div class="step-slot" data-slot="3"></div>
-        <div class="len-preview" id="cutPreview"></div>
-        <button class="apply-btn btn-cut" id="cutRegionBtn">🗑 この区間をカット</button>
-        <div class="step-tip">💡 かんたんカット：聴きながら位置を決めて上のボタン、または波形で好きな区間を選べます</div>
-      </div>
-      <button class="step-cancel" data-cancel="3">↩︎ やっぱり使わない</button>
-      </div>
-
-      <div class="step-nav">
-        <button class="nav-back" data-goto="2">◀ 戻る</button>
-        <button class="nav-next" data-goto="4">次へ ▶</button>
+        <div class="len-preview" id="cutPreview" style="margin-top:0;"></div>
+        <button class="apply-btn btn-cut" id="cutRegionBtn">🗑 選んだ区間をカット</button>
+        <details class="fine-details" data-fine="3">
+          <summary><span class="fine-lbl">🔧 0.1秒単位で細かく調整・再生位置からセット</span></summary>
+          <div class="fine-body"><div class="step-slot" data-slot="3"></div></div>
+        </details>
       </div>
     </div>
 
     <div class="step-card hidden" id="step4">
-      <div class="step-q"><span class="n">STEP 4</span>🔈 フェードを<br>つけますか？</div>
-
-      <div class="step-ask" id="ask4">
-        <button class="use-btn" data-use="4">🔈 フェードをつける<small>音をだんだん大きく／小さくできます</small></button>
-        <button class="skip-btn" data-goto="5">使わない・次へ ▶</button>
-      </div>
-
-      <div class="step-body hidden" id="body4">
       <div class="card">
-        <div class="step-guide" id="guide4"></div>
         <div class="quick-row">
-          <button id="quickFadeInBtn" data-quick-fade="in3">🔈 曲の頭を3秒フェードイン<small>1タップで自然に始める</small></button>
-          <button id="quickFadeOutBtn" data-quick-fade="out5">🔉 曲の終わりを5秒フェードアウト<small>1タップで自然に終える</small></button>
+          <button id="quickFadeInBtn" data-quick-fade="in3">🔈 頭を3秒イン<small>自然に始める</small></button>
+          <button id="quickFadeOutBtn" data-quick-fade="out5">🔉 終わりを5秒アウト<small>自然に終える</small></button>
         </div>
-        <div class="step-slot" data-slot="4"></div>
-        <div class="len-preview" id="fadePreview"></div>
-        <div class="fade-actions">
-          <button class="apply-btn btn-fadein" id="fadeInBtn">🔈 この区間で<br>フェードイン</button>
-          <button class="apply-btn btn-fadeout" id="fadeOutBtn">🔉 この区間で<br>フェードアウト</button>
+        <div class="len-preview" id="fadePreview" style="margin-top:0;"></div>
+        <div class="fade-actions" style="margin-top:10px;">
+          <button class="apply-btn btn-fadein" id="fadeInBtn">🔈 選んだ区間で<br>フェードイン</button>
+          <button class="apply-btn btn-fadeout" id="fadeOutBtn">🔉 選んだ区間で<br>フェードアウト</button>
         </div>
-        <div class="step-tip">💡 選んだ区間を<b>0〜100%</b>として、聴いた感じが<b>均等に</b>変わります。区間の外はそのままです<br>🔈 <b>フェードイン</b>…区間の中でだんだん大きく（曲の頭に使うと自然に始まります）<br>🔉 <b>フェードアウト</b>…区間の中でだんだん小さく（曲の終わりに使うと自然に終わります）<br>波形に<b>音量の上がり方が線で</b>出るので、見たまま確かめられます📈</div>
-      </div>
-      <button class="step-cancel" data-cancel="4">↩︎ やっぱり使わない</button>
-      </div>
-
-      <div class="step-nav">
-        <button class="nav-back" data-goto="3">◀ 戻る</button>
-        <button class="nav-next" data-goto="5">次へ ▶</button>
+        <details class="fine-details" data-fine="4">
+          <summary><span class="fine-lbl">🔧 好きな区間・0.1秒単位で細かく調整</span></summary>
+          <div class="fine-body"><div class="step-slot" data-slot="4"></div></div>
+        </details>
       </div>
     </div>
 
     <div class="step-card hidden" id="step5">
-      <div class="step-q"><span class="n">STEP 5</span>🎉 できあがり！</div>
       <div class="card">
         <div class="done-summary" id="doneSummary"></div>
-        <div class="step-tip">下の <b>▶ 再生確認</b> で聴いて、よければ <b>💾 保存する</b> で保存してください。<br>直したいところは上のタブや「◀ 戻る」でいつでも戻れます</div>
-      </div>
-      <div class="step-nav">
-        <button class="nav-back" data-goto="4">◀ 戻る</button>
-        <button class="nav-next" data-goto="2">最初のステップへ ▶</button>
+        <div class="step-tip">下の <b>▶ 再生確認</b> で聴いて、よければ <b>💾 保存する</b> で保存できます ✨</div>
       </div>
     </div>
 
@@ -2073,7 +2000,7 @@ class PitchShifter {
         }
         shareBtn.textContent = '✓ URLをコピーしました';
         shareBtn.classList.add('copied');
-        setTimeout(() => { shareBtn.textContent = '📤 このアプリを友達に共有'; shareBtn.classList.remove('copied'); }, 2200);
+        setTimeout(() => { shareBtn.textContent = '📤 友達に共有'; shareBtn.classList.remove('copied'); }, 2200);
       } catch (err) {
         showToast('コピーに失敗しました。URLを長押しして手動でコピーしてください');
       }
@@ -2120,7 +2047,6 @@ class PitchShifter {
 
   const fileInput = el('fileInput');
   const homeBtn = el('homeBtn');
-  const navHome2 = el('navHome2');
   const loadingBox = el('loadingBox');
   const songTitle = el('songTitle'), songMeta = el('songMeta');
   const monoModeToggle = el('monoModeToggle');
@@ -2131,8 +2057,6 @@ class PitchShifter {
   const applyRegionBtn = el('applyRegionBtn');
   const appliedList = el('appliedList');
   const globalToggle = el('globalToggle'), globalPct = el('globalPct'), globalLabel = el('globalLabel');
-  const applyGlobalBtn = el('applyGlobalBtn');
-  const globalPendingNote = el('globalPendingNote');
   const statusBar = el('statusBar'), statusText = el('statusText');
   const playBtn = el('playBtn'), saveBtn = el('saveBtn'), resetBtn = el('resetBtn');
 
@@ -2165,15 +2089,11 @@ class PitchShifter {
     regionPicker.classList.toggle('hidden', !slot);
   }
 
-  // STEP2(スピード変更)は最もよく使うので最初から開いておき、STEP3/4は二択から始める
-  const stepOpen = { 2:true, 3:false, 4:false };
-  let arrivedStep = null;   // 「今いるステップに入った」瞬間を見分けるため
-
   const STEP_META = [
-    { step: 2, num: '①', label: '速さ' },
-    { step: 3, num: '②', label: 'カット' },
-    { step: 4, num: '③', label: 'フェード' },
-    { step: 5, num: '④', label: '保存' }
+    { step: 2, icon: '⏩', label: '速さ' },
+    { step: 3, icon: '✂️', label: 'カット' },
+    { step: 4, icon: '🔈', label: 'フェード' },
+    { step: 5, icon: '📋', label: '確認' }
   ];
 
   function renderStepTabs() {
@@ -2185,7 +2105,7 @@ class PitchShifter {
       if (m.step === currentStep) b.className = 'now';
       else if (done) b.className = 'done';
       b.dataset.goto = String(m.step);
-      b.innerHTML = '<span class="st-num">' + (done ? '✓ ' : '') + m.num + '</span><span>' + m.label + '</span>';
+      b.textContent = (done ? '✓ ' : m.icon + ' ') + m.label;
       stepBar.appendChild(b);
     });
   }
@@ -2201,14 +2121,14 @@ class PitchShifter {
       : fmtTime(orig);
   }
 
-  function renderGlobalPending() {
-    if (!globalPendingNote || !applyGlobalBtn) return;
-    const pct = parseInt(globalPct.value, 10);
-    const matchesApplied = !!state.globalEdit && state.globalEdit.dir === globalDir && state.globalEdit.pct === pct;
-    const showPending = !matchesApplied;
-    globalPendingNote.classList.toggle('hidden', !showPending);
-    applyGlobalBtn.classList.toggle('pending', showPending);
-    applyGlobalBtn.textContent = matchesApplied ? '✓ この速さで適用済み' : '✨ 曲全体に適用する';
+  function updateFineSummaries() {
+    const s = getTimeVal(startInput), e = getTimeVal(endInput);
+    const hasSpan = !isNaN(s) && !isNaN(e) && e > s;
+    document.querySelectorAll('.fine-details .fine-lbl').forEach(lbl => {
+      lbl.textContent = hasSpan
+        ? '🔧 細かく調整（選択中: ' + fmtTime(s) + '〜' + fmtTime(e) + '）'
+        : '🔧 0.1秒単位で細かく調整・再生位置からセット';
+    });
   }
 
   function stepHasEdit(n) {
@@ -2218,100 +2138,32 @@ class PitchShifter {
     return false;
   }
 
-  // 「使う」を押した直後に出る案内。何をすればいいかを最初に1行で伝える。
-  function guideTextFor(n) {
-    if (n === 2 && scopeMode === 'global')
-      return '<span class="num">1</span><span>下の <b>遅く / 速く</b> と <b>%</b> を決めて、<b>「曲全体に適用」</b>を押してください' +
-             '<small>曲ぜんぶの速さが変わります</small></span>';
-    if (n === 2)
-      return '<span class="num">1</span><span>まず<b>波形をタップして範囲を選んでください</b>（1回目で開始、2回目で終了）' +
-             '<small>選んでから、下で 遅く／速く と % を決めます</small></span>';
-    if (n === 3)
-      return '<span class="num">1</span><span>まず<b>波形をタップして、カットする範囲を選んでください</b>（1回目で開始、2回目で終了）' +
-             '<small>選んでから「🗑 この区間をカット」を押します</small></span>';
-    if (n === 4)
-      return '<span class="num">1</span><span>まず<b>波形をタップして、フェードをかける範囲を選んでください</b>（1回目で開始、2回目で終了）' +
-             '<small>選んでから フェードイン／フェードアウト を選びます</small></span>';
-    return '';
-  }
-
   function renderStepMode() {
-    for (let s = 2; s <= 4; s++) {
-      const ask = el('ask' + s), body = el('body' + s), guide = el('guide' + s);
-      if (!ask || !body) continue;
-      const open = !!stepOpen[s];
-      ask.classList.toggle('hidden', open);
-      body.classList.toggle('hidden', !open);
-      if (guide) guide.innerHTML = guideTextFor(s);
-      // すでにこのステップで変更を入れていれば「使わない・次へ」を済みの色に
-      const skip = ask.querySelector('.skip-btn');
-      if (skip) {
-        const done = stepHasEdit(s);
-        skip.classList.toggle('done', done);
-        skip.textContent = done ? '✓ このまま次へ ▶' : '使わない・次へ ▶';
-      }
-      // 閉じている時は「次へ」が二重に見えるので、下の段の「次へ」は隠す
-      const navNext = el('step' + s).querySelector('.step-nav .nav-next');
-      if (navNext) {
-        navNext.classList.toggle('hidden', !open);
-        navNext.classList.toggle('done', stepHasEdit(s));
-      }
-    }
     renderStepTabs();
-    renderGlobalPending();
   }
-
-  function openStep(n) {
-    stepOpen[n] = true;
-    // 前のステップで選んだ範囲を持ち越さない(案内の「まず範囲を選んで」と食い違うため)
-    startInput.value = ''; endInput.value = '';
-    state.selecting = 'start';
-    updateTapHint();
-    goStep(n);
-    showToast(n === 2 && scopeMode === 'global'
-      ? '下で 遅く／速く と % を決めてください'
-      : '波形をタップして範囲を選んでください');
-  }
-  function closeStep(n) {
-    stepOpen[n] = false;
-    startInput.value = ''; endInput.value = '';
-    state.selecting = 'start';
-    goStep(n);
-  }
-
-  document.addEventListener('click', (e) => {
-    const use = e.target.closest('[data-use]');
-    if (use && !inGesture()) { openStep(parseInt(use.dataset.use, 10)); return; }
-    const cancel = e.target.closest('[data-cancel]');
-    if (cancel && !inGesture()) { closeStep(parseInt(cancel.dataset.cancel, 10)); }
-  });
 
   function goStep(n) {
-    currentStep = Math.max(FIRST_STEP, Math.min(LAST_STEP, n));
+    const next = Math.max(FIRST_STEP, Math.min(LAST_STEP, n));
+    if (next !== currentStep) {
+      startInput.value = ''; endInput.value = '';
+      state.selecting = 'start';
+      updateTapHint();
+    }
+    currentStep = next;
     for (let s = FIRST_STEP; s <= LAST_STEP; s++) {
       el('step' + s).classList.toggle('hidden', s !== currentStep);
     }
-    // すでに変更を入れてあるステップに「別のステップから」入ってきた時だけ、開いた状態で見せる。
-    // (同じステップ内での描き直しでは開かない = 「やっぱり使わない」が効く)
-    if (arrivedStep !== currentStep) {
-      arrivedStep = currentStep;
-      if (stepOpen.hasOwnProperty(currentStep) && stepHasEdit(currentStep)) stepOpen[currentStep] = true;
-    }
-    renderStepMode();
-    // 区間を使う場面（STEP2で「区間だけ」を選んでいる時、またはSTEP3/4）。開いている時だけ。
     const usesRegion = regionStepActive();
     mountRegionPicker(usesRegion ? currentStep : null);
     tapHint.classList.toggle('hidden', !usesRegion);
-    resetSelectionBtn.classList.toggle('hidden', !usesRegion);
     updateResetBtnLabel();
-    // 進み具合のタブ(タップで直接移動可能)
+    updateFineSummaries();
     renderStepTabs();
     if (currentStep === 5) renderDoneSummary();
     if (currentStep === 4) updateFadePreview();
     if (currentStep === 3) updateCutPreview();
-    if (currentStep === 2) { updateGlobalPreview(); updateRegionPreview(); renderGlobalPending(); }
+    if (currentStep === 2) { updateGlobalPreview(); updateRegionPreview(); }
     if (state.audioBuffer) drawWave(state.audioBuffer);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   document.addEventListener('click', (e) => {
@@ -2327,7 +2179,7 @@ class PitchShifter {
     [...scopeToggle.children].forEach(b => b.classList.toggle('active', b.dataset.scope === scopeMode));
     el('scopeGlobal').classList.toggle('hidden', scopeMode !== 'global');
     el('scopeRegion').classList.toggle('hidden', scopeMode !== 'region');
-    if (currentStep === 2) goStep(2); // 操作盤の出し入れ・案内文・波形の描き直し
+    if (currentStep === 2) goStep(2);
   }
   scopeToggle.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
@@ -2341,9 +2193,7 @@ class PitchShifter {
   state.tempoBuffer = null; // テンポ変更だけ済んだ音(カット/フェード前)
   let regionDir = 'slow';
   let globalDir = 'slow';
-  // 区間を選べるのは「STEP2で区間だけを選んでいる時」と「STEP3のカット」
   function regionStepActive() {
-    if (!stepOpen[currentStep]) return false;   // 「使う」を押す前は選べない
     return (currentStep === 2 && scopeMode === 'region') || currentStep === 3 || currentStep === 4;
   }
 
@@ -2564,14 +2414,19 @@ class PitchShifter {
     if (!box) return;
     var buf = state.audioBuffer;
     if (!buf) { box.innerHTML = ''; return; }
-    var sr = buf.sampleRate, totalLen = buf.length;
-    var nowTotal = finalLengthFor(state.edits, state.globalEdit);
-    var cand = { dir: globalDir, pct: parseInt(globalPct.value, 10) };
+    var baseTotal = finalLengthFor(state.edits, null);
+    var pct = parseInt(globalPct.value, 10) || 0;
+    if (pct === 0) {
+      box.innerHTML = '<div class="row"><span class="k">曲の長さ（元の速さ）</span>' +
+                      '<span class="v">' + fmtTime(baseTotal) + '</span></div>';
+      return;
+    }
+    var cand = { dir: globalDir, pct: pct };
     var afterTotal = finalLengthFor(state.edits, cand);
-    box.innerHTML = lenRow('曲全体', nowTotal, afterTotal);
+    box.innerHTML = lenRow('曲の長さ', baseTotal, afterTotal);
   }
 
-  function updatePreviews() { updateRegionPreview(); updateGlobalPreview(); updateCutPreview(); updateFadePreview(); updateResetBtnLabel(); updateSongMeta(); if (typeof renderStepMode === 'function') renderStepMode(); if (currentStep === 5) renderDoneSummary(); }
+  function updatePreviews() { updateRegionPreview(); updateGlobalPreview(); updateCutPreview(); updateFadePreview(); updateResetBtnLabel(); updateFineSummaries(); updateSongMeta(); if (typeof renderStepMode === 'function') renderStepMode(); if (currentStep === 5) renderDoneSummary(); }
 
   // ---------- 書き出しファイル名 ----------
   // 拡張子を落として、元の曲名だけ取り出す
@@ -2671,6 +2526,7 @@ class PitchShifter {
       if (typeof refreshExportName === 'function') refreshExportName(true); // 前の曲の名前を持ち越さない
       state.edits = [];
       state.globalEdit = null;
+      globalPct.value = 0;
       emptyState.classList.add('hidden');
       mainUI.classList.remove('hidden');
       footerBar.classList.remove('hidden');
@@ -2680,10 +2536,11 @@ class PitchShifter {
       state.selecting = 'start';
       compareOriginal = false;
       compareBtn.classList.remove('on');
-      compareBtn.textContent = '🔄 変更前の音と聴き比べる';
+      compareBtn.textContent = '🔄 元の音と比較';
       compareNote.classList.add('hidden');
       if (typeof resetStepUI === 'function') resetStepUI();
       goStep(FIRST_STEP);
+      updateGlobalLabel();
       updateSongMeta();
       updateTapHint();
       updatePreviews();
@@ -2703,7 +2560,7 @@ class PitchShifter {
     }
   });
 
-  // ホームボタン・曲を選び直すボタン: 曲選択画面に戻る(編集がある時は2回タップで確定)
+  // ホームボタン: 曲選択画面に戻る(編集がある時は2回タップで確定)
   let homeArmed = false, homeArmTimer = null;
   function disarmHome() {
     if (!homeArmed) return;
@@ -2711,14 +2568,12 @@ class PitchShifter {
     homeArmed = false;
     homeBtn.textContent = '🏠';
     homeBtn.classList.remove('armed');
-    if (navHome2) navHome2.textContent = '◀ 曲を選び直す';
   }
   function doReturnHome() {
     clearTimeout(homeArmTimer);
     homeArmed = false;
     homeBtn.textContent = '🏠';
     homeBtn.classList.remove('armed');
-    if (navHome2) navHome2.textContent = '◀ 曲を選び直す';
     if (typeof cancelActiveWorker === 'function') cancelActiveWorker();
     if (typeof stopPlayback === 'function') stopPlayback();
     setProcessing(false);
@@ -2728,6 +2583,8 @@ class PitchShifter {
     state.fades = [];
     state.edits = [];
     state.globalEdit = null;
+    globalPct.value = 0;
+    updateGlobalLabel();
     goStep(FIRST_STEP);
     mainUI.classList.add('hidden');
     footerBar.classList.add('hidden');
@@ -2736,6 +2593,7 @@ class PitchShifter {
     fileInput.value = '';
     if (typeof resetStepUI === 'function') resetStepUI();
     renderAppliedList();
+    toastEl.classList.remove('show');
   }
   function handleReturnHome() {
     if (!hasAnyEdit() && !state.isProcessing) {
@@ -2746,7 +2604,6 @@ class PitchShifter {
       homeArmed = true;
       homeBtn.textContent = '戻る?';
       homeBtn.classList.add('armed');
-      if (navHome2) navHome2.textContent = 'もう一度押すと戻る';
       showToast('曲選択に戻ると編集内容は消えます。戻るにはもう一度タップしてください');
       homeArmTimer = setTimeout(disarmHome, 3500);
       return;
@@ -2754,7 +2611,6 @@ class PitchShifter {
     doReturnHome();
   }
   onSafeTap(homeBtn, handleReturnHome);
-  if (navHome2) onSafeTap(navHome2, handleReturnHome);
 
   // confirmダイアログは埋め込み環境でブロックされるため、2回タップで確定する方式にする
   let resetArmed = false, resetArmTimer = null;
@@ -2783,6 +2639,8 @@ class PitchShifter {
     state.edits = [];
     state.globalEdit = null;
     state.fades = [];                       // フェードも「全ての変更」に含める
+    globalPct.value = 0;
+    updateGlobalLabel();
     state.tempoBuffer = state.audioBuffer;
     state.processedBuffer = state.audioBuffer;
     seekBar.max = Math.round(state.processedBuffer.duration * 1000);
@@ -2937,8 +2795,8 @@ class PitchShifter {
   // ボタンの文字にも出しておく。押してから気づく、を無くすため。
   function updateResetBtnLabel() {
     const undoCut = (currentStep === 3 && hasCutEdit());
-    resetSelectionBtn.textContent = undoCut ? '↩︎ 選択をやり直す（カットも元に戻す）' : '選択をやり直す';
-    resetSelectionBtn.style.color = undoCut ? '#ffc2ce' : '#9096a8';
+    resetSelectionBtn.textContent = undoCut ? 'カットを戻す' : 'やり直す';
+    resetSelectionBtn.style.color = undoCut ? '#ffc2ce' : '#b6bccf';
   }
   onSafeTap(resetSelectionBtn, () => {
     if (state.isProcessing) return;
@@ -3004,6 +2862,7 @@ class PitchShifter {
       state.selecting = 'start';
     }
     updateTapHint();
+    updateFineSummaries();
     drawWave(state.audioBuffer);
     updateRegionPreview();
     updateCutPreview();
@@ -3032,8 +2891,8 @@ class PitchShifter {
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', scheduleWaveRedraw);
   }
-  startInput.addEventListener('change', () => { normalizeTimeInput(startInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
-  endInput.addEventListener('change', () => { normalizeTimeInput(endInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
+  startInput.addEventListener('change', () => { normalizeTimeInput(startInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
+  endInput.addEventListener('change', () => { normalizeTimeInput(endInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
 
   // ---------- トグル/スライダー ----------
   regionToggle.addEventListener('click', (e) => {
@@ -3050,22 +2909,44 @@ class PitchShifter {
     saveSetting({ regionPct: parseInt(regionPct.value, 10) });
   });
 
+  function applyGlobalNow(pctVal) {
+    const v = Math.max(0, parseInt(pctVal, 10) || 0);
+    globalPct.value = v;
+    updateGlobalLabel();
+    if (!state.audioBuffer) return;
+    if (v === 0) {
+      if (!state.globalEdit) return;
+      state.globalEdit = null;
+      renderAppliedList();
+      rebuildProcessedBuffer('元の速さに戻しました');
+      return;
+    }
+    setGlobalEdit(globalDir, v);
+  }
+
   globalToggle.addEventListener('click', (e) => {
-    const btn = e.target.closest('button'); if (!btn) return;
+    const btn = e.target.closest('button'); if (!btn || inGesture()) return;
+    if (globalDir === btn.dataset.dir) return;
     globalDir = btn.dataset.dir;
     [...globalToggle.children].forEach(b => b.classList.toggle('active', b===btn));
     updateGlobalLabel();
     saveSetting({ globalDir: globalDir });
+    const v = parseInt(globalPct.value, 10) || 0;
+    if (v > 0 && state.audioBuffer) applyGlobalNow(v);
   });
   globalPct.addEventListener('input', () => {
     updateGlobalLabel();
-    saveSetting({ globalPct: parseInt(globalPct.value, 10) });
+  });
+  globalPct.addEventListener('change', () => {
+    applyGlobalNow(globalPct.value);
   });
   function updateGlobalLabel() {
     updateGlobalPreview();
     syncPresets('global');
-    globalLabel.textContent = `全体を ${globalPct.value}% ${globalDir==='slow'?'遅く':'速く'}する`;
-    renderGlobalPending();
+    const v = parseInt(globalPct.value, 10) || 0;
+    globalLabel.innerHTML = v === 0
+      ? '元の速さ'
+      : '全体を <b>' + v + '%' + (globalDir === 'slow' ? '遅く' : '速く') + '</b>';
   }
 
   // ---------- 区間の位置を細かく決める ----------
@@ -3082,6 +2963,7 @@ class PitchShifter {
     // 次にタップした時の挙動が自然になるよう、選択の順番も合わせる
     state.selecting = (which === 'start') ? 'end' : 'start';
     updateTapHint();
+    updateFineSummaries();
     drawWave(buf);
     updateRegionPreview();
     updateCutPreview();
@@ -3223,8 +3105,8 @@ class PitchShifter {
 
   function resetStepUI() {
     startInput.value = ''; endInput.value = '';
-    stepOpen[2] = true; stepOpen[3] = stepOpen[4] = false;
-    arrivedStep = null;
+    document.querySelectorAll('.fine-details').forEach(d => { d.open = false; });
+    updateFineSummaries();
   }
 
   // ---------- カットのプレビュー(STEP 4) ----------
@@ -3284,13 +3166,19 @@ class PitchShifter {
 
   function applySavedSettings() {
     const s = loadSettings();
-    if (s.monoMode === true) monoModeToggle.checked = true;
+    if (s.monoMode === true) {
+      monoModeToggle.checked = true;
+      const md = el('monoDetails'); if (md) md.open = true;
+    }
     if (s.scopeMode === 'region' || s.scopeMode === 'global') scopeMode = s.scopeMode;
     applyScope();
     ['region','global'].forEach(function (which) {
       const chk = document.querySelector('[data-extend="' + which + '"]');
       const slider = (which === 'region') ? regionPct : globalPct;
-      if (s[which + 'Extend'] === true) { chk.checked = true; slider.max = 50; }
+      if (s[which + 'Extend'] === true) {
+        chk.checked = true; slider.max = 50;
+        const ed = el(which + 'ExtendDetails'); if (ed) ed.open = true;
+      }
       const dir = s[which + 'Dir'];
       if (dir === 'slow' || dir === 'fast') {
         if (which === 'region') {
@@ -3301,9 +3189,13 @@ class PitchShifter {
           [...globalToggle.children].forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
         }
       }
-      const pct = parseInt(s[which + 'Pct'], 10);
-      if (!isNaN(pct) && pct >= 1 && pct <= parseInt(slider.max, 10)) slider.value = pct;
+      if (which === 'region') {
+        const pct = parseInt(s[which + 'Pct'], 10);
+        if (!isNaN(pct) && pct >= 1 && pct <= parseInt(slider.max, 10)) slider.value = pct;
+      }
     });
+    // 曲全体は「画面の見た目 = 実際の音」を一致させるため常に0%(元の速さ)で開始
+    globalPct.value = 0;
     regionPctVal.textContent = regionPct.value + '%';
     updateGlobalLabel();
     syncPresets('region'); syncPresets('global');
@@ -3339,8 +3231,12 @@ class PitchShifter {
       const v = parseInt(btn.dataset.v, 10);
       if (v > parseInt(slider.max, 10)) slider.max = 50; // 念のため
       slider.value = v;
-      afterPctChange(which);
-      saveSetting(which === 'region' ? { regionPct: v } : { globalPct: v });
+      if (which === 'global') {
+        applyGlobalNow(v);
+      } else {
+        afterPctChange(which);
+        saveSetting({ regionPct: v });
+      }
     });
   });
   document.querySelectorAll('[data-extend]').forEach(function (chk) {
@@ -3348,11 +3244,13 @@ class PitchShifter {
     chk.addEventListener('change', function () {
       const slider = pctSliderFor(which);
       slider.max = chk.checked ? 50 : 16;
-      if (!chk.checked && parseInt(slider.value, 10) > 16) slider.value = 16;
+      const clamped = !chk.checked && parseInt(slider.value, 10) > 16;
+      if (clamped) slider.value = 16;
       afterPctChange(which);
       saveSetting(which === 'region'
         ? { regionExtend: chk.checked, regionPct: parseInt(slider.value, 10) }
-        : { globalExtend: chk.checked, globalPct: parseInt(slider.value, 10) });
+        : { globalExtend: chk.checked });
+      if (which === 'global' && clamped && state.audioBuffer) applyGlobalNow(16);
       if (chk.checked) showToast('16%を超える変更は、音が不自然になることがあります', 5000);
     });
   });
@@ -3440,13 +3338,7 @@ class PitchShifter {
   function renderAppliedList() {
     updatePreviews();
     appliedList.innerHTML = '';
-    if (!hasAnyEdit()) {
-      const note = document.createElement('div');
-      note.className = 'empty-list-note';
-      note.textContent = 'まだ変更はありません';
-      appliedList.appendChild(note);
-      return;
-    }
+    if (!hasAnyEdit()) return;
     // フェードを1つずつ表示(✕で解除できる)
     state.fades.forEach(f => {
       const chip = document.createElement('div');
@@ -3486,19 +3378,15 @@ class PitchShifter {
       onSafeTap(x, () => {
         if (state.isProcessing) return;
         state.globalEdit = null;
+        globalPct.value = 0;
+        updateGlobalLabel();
         renderAppliedList();
-        rebuildProcessedBuffer();
+        rebuildProcessedBuffer('元の速さに戻しました');
       });
       chip.appendChild(x);
       appliedList.appendChild(chip);
     }
   }
-
-  // グローバル調整は区間モードと統一し、明示的な「適用」ボタンで確定する
-  onSafeTap(applyGlobalBtn, () => {
-    if (state.isProcessing || !state.audioBuffer) return;
-    setGlobalEdit(globalDir, parseInt(globalPct.value, 10));
-  });
 
   // ---------- WSOLAタイムストレッチ処理 ----------
   // 通常はWeb Workerでバックグラウンド実行。Workerが使えない環境(アプリ内プレビュー等)では
@@ -3746,6 +3634,7 @@ class PitchShifter {
       if (currentStep === 5) renderDoneSummary();
       drawWave(state.audioBuffer);
       if (typeof refreshExportName === 'function') refreshExportName();
+      if (doneToast) showToast(doneToast, 3500);
       return;
     }
     setProcessing(true, '処理中... 0%');
@@ -3851,7 +3740,7 @@ class PitchShifter {
     state.isProcessing = on;
     statusBar.classList.toggle('show', on);
     if (text) statusText.textContent = text;
-    ['applyRegionBtn','applyGlobalBtn','cutRegionBtn','fadeInBtn','fadeOutBtn',
+    ['applyRegionBtn','cutRegionBtn','fadeInBtn','fadeOutBtn',
      'resetBtn','quickCutBeforeBtn','quickCutAfterBtn','quickFadeInBtn','quickFadeOutBtn'
     ].forEach(id => { const b = el(id); if (b) b.disabled = on; });
     saveBtn.disabled = on || !state.processedBuffer;
@@ -3914,7 +3803,7 @@ class PitchShifter {
     stopPlayback();
     compareOriginal = on;
     compareBtn.classList.toggle('on', on);
-    compareBtn.textContent = on ? '🔄 変更後の音にもどす' : '🔄 変更前の音と聴き比べる';
+    compareBtn.textContent = on ? '🔄 編集後に戻す' : '🔄 元の音と比較';
     compareNote.classList.toggle('hidden', !on);
 
     const to = playBuffer();
