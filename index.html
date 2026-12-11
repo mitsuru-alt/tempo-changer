@@ -97,6 +97,31 @@
     display: flex; justify-content: space-between; font-size: 10.5px;
     color: #9096a8; margin-top: 2px; font-variant-numeric: tabular-nums;
   }
+  .song-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #232840;
+  }
+  .song-title {
+    font-size: 13.5px; font-weight: 800; color: #f0f1f6;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .song-meta {
+    font-size: 11px; font-weight: 700; color: #9096a8; flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .jump-row { display: flex; gap: 8px; margin-top: 8px; }
+  .jump-row button {
+    flex: 1; min-height: 40px; border-radius: 10px;
+    border: 1px solid #2a3050; background: #0e1120; color: #cfd2dd;
+    font-size: 13px; font-weight: 800;
+  }
+  .jump-row button:active { background: #232840; color: #fff; }
+  .loading-box {
+    margin: 18px auto 0; max-width: 320px; padding: 14px 16px; border-radius: 14px;
+    background: #151827; border: 1px solid #3a4270; color: #7de3a8;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-size: 13.5px; font-weight: 800;
+  }
   .tap-flash {
     position: absolute; top: 0; bottom: 0; width: 3px;
     background: #fff; opacity: 0.9; pointer-events: none;
@@ -167,10 +192,40 @@
   }
   .fade-row .fade-label span:last-child { color: #ff8ad1; font-variant-numeric: tabular-nums; }
   .btn-cut { background: #4a1220 !important; color: #ffb3c4 !important; flex: 0.75; }
-  .step-bar { display: flex; gap: 5px; margin: 18px 18px 12px; }
-  .step-bar > i { flex: 1; height: 5px; border-radius: 999px; background: #232840; }
-  .step-bar > i.done { background: #3730a6; }
-  .step-bar > i.now { background: linear-gradient(90deg, #ff6ec7, #a78bfa); }
+  .step-tabs { display: flex; gap: 6px; margin: 14px 18px 12px; }
+  .step-tabs button {
+    flex: 1; min-height: 44px; padding: 6px 4px; border-radius: 11px;
+    border: 1px solid #232840; background: #151827; color: #8b91a8;
+    font-size: 11.5px; font-weight: 800; line-height: 1.3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .step-tabs button .st-num { font-size: 10px; opacity: 0.78; }
+  .step-tabs button.done { border-color: #2c6b41; background: #102619; color: #9ce8b4; }
+  .step-tabs button.now {
+    background: linear-gradient(90deg, #ff6ec7, #a78bfa); color: #12081a; border-color: transparent;
+  }
+  .step-tabs button.now .st-num { opacity: 0.85; }
+  .quick-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .quick-row button {
+    flex: 1; min-height: 50px; padding: 8px 8px; border-radius: 12px;
+    border: 1px solid #3a4270; background: #191e36; color: #e2e4f0;
+    font-size: 12px; font-weight: 800; line-height: 1.35;
+  }
+  .quick-row button small { display: block; font-size: 10px; font-weight: 700; color: #9aa2be; margin-top: 2px; }
+  .quick-row button:active { background: #2c3563; }
+  .pending-note {
+    margin-top: 10px; padding: 8px 10px; border-radius: 10px;
+    background: #2a1d08; border: 1px solid #7a5214; color: #ffd48a;
+    font-size: 12px; font-weight: 800; text-align: center;
+  }
+  .apply-btn.pending {
+    box-shadow: 0 0 0 2px #ffb3e2, 0 6px 20px rgba(255,110,199,0.45);
+  }
+  .export-choice.recommended { border-color: #3f9c62; background: #102118; }
+  .rec-tag {
+    display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+    background: #22c55e; color: #06210f; font-size: 10.5px; font-weight: 900; vertical-align: 1px;
+  }
   .step-q {
     margin: 0 18px 10px; font-size: 19px; font-weight: 800; color: #f0f1f6;
     line-height: 1.5; letter-spacing: 0.01em;
@@ -226,7 +281,7 @@
   .step-guide small { display: block; font-size: 12px; font-weight: 700; color: #9096a8; margin-top: 3px; }
 
   .step-cancel {
-    width: 100%; min-height: 48px; margin: 10px 18px 0; width: calc(100% - 36px);
+    min-height: 48px; margin: 10px 18px 0; width: calc(100% - 36px);
     border-radius: 13px; border: 1px solid #2a3050; background: #151827;
     color: #9096a8; font-size: 13.5px; font-weight: 800;
   }
@@ -301,7 +356,9 @@
   .btn-play:disabled { opacity: 0.4; }
   .btn-save { background: #3b82f6; color: #071433; }
   .btn-save:disabled { opacity: 0.4; }
-  .btn-reset { background: #232840; color: #9096a8; flex: 0.6; font-size: 11px !important; }
+  .btn-reset { background: #232840; color: #cfd2dd; flex: 0.78; font-size: 11.5px !important; }
+  .btn-reset.armed { background: #7a1c2e; color: #ffd7e3; }
+  .btn-reset:disabled { opacity: 0.4; }
 
   .pitch-note { display: flex; align-items: center; gap: 6px; margin: 0 18px 10px; font-size: 11.5px; color: #7de3a8; }
   .copyright-note {
@@ -429,7 +486,7 @@
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <span class="subtitle">テンポチェンジャー <span style="opacity:0.5;">· v46</span></span>
+      <span class="subtitle">テンポチェンジャー <span style="opacity:0.5;">· v47</span></span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
       <button class="help-btn" id="helpBtn">?</button>
     </div>
@@ -443,8 +500,8 @@
       </div>
       <div class="help-body">
         <div class="help-step">
-          <div class="help-step-title">📖 STEP を順番に進むだけ</div>
-          <p>質問が1つずつ出てきます。<b>使わないときは「使わない・次へ ▶」</b>を押して進んでください。やり直したいときは「◀ 戻る」でいつでも戻れます🔙</p>
+          <div class="help-step-title">📖 上のタブでいつでも移動できます</div>
+          <p><b>①速さ → ②カット → ③フェード → ④保存</b>の順番に進むだけ！使わないステップは上のタブや「使わない・次へ ▶」で飛ばせます。変更が終わったらどの画面からでも下の<b>「💾 保存する」</b>を押せます✨</p>
         </div>
         <div class="help-step">
           <div class="help-step-title">1️⃣ 曲を読み込む 📂</div>
@@ -463,12 +520,12 @@
         <div class="help-step">
           <div class="help-step-title">3️⃣ 区間だけカットしますか? ✂️</div>
           <p>いらない部分をまるごと消して、前後を繋げます。区間の決め方は2️⃣と同じです。<br>
-          <b>イントロを切る</b>なら 0:00.0 〜 好きな位置、<b>後奏を切る</b>なら 好きな位置 〜 曲の最後。<br>
-          カットした場所は波形に<b>赤い帯</b>で出ます。繋ぎ目は自動でなめらかになります✨</p>
+          再生バーを合わせたら<b>「◀ 今より前をカット」「今より後をカット ▶」</b>の1タップボタンで、イントロ消し・後奏消しがかんたんにできます。<br>
+          カットした場所は波形に<b>赤い点線</b>で出ます。繋ぎ目は自動でなめらかになります✨</p>
         </div>
         <div class="help-step">
           <div class="help-step-title">4️⃣ フェードをつけますか? 🔈</div>
-          <p>区間の決め方は2️⃣3️⃣と同じです。区間を決めてから、どちらかを押してください。<br>
+          <p>よく使う<b>「曲の頭 3秒イン」「曲の終わり 5秒アウト」</b>は1タップで入れられます。好きな区間を選ぶこともできます。<br>
           <b>🔈 フェードイン</b>…区間の中でだんだん大きくなります。<b>曲の頭</b>に使うと自然に始まります<br>
           <b>🔉 フェードアウト</b>…区間の中でだんだん小さくなります。<b>曲の終わり</b>に使うと自然に終わります🎭<br>
           選んだ区間を<b>0〜100%</b>として、<b>聴いた感じが均等に</b>変わるようにしています（半分の地点で半分の音量に聞こえます）🎚️<br>
@@ -478,7 +535,7 @@
         <div class="help-step">
           <div class="help-step-title">5️⃣ できあがり ▶️💾</div>
           <p>変更のまとめと、元の曲からどれだけ長さが変わったかが出ます。<br>
-          「▶ 再生確認」で聴いて、よければ「💾 書き出し」から <b>WAV(高音質)</b> か <b>MP3(軽量・約1/10)</b> を選んで保存📥<br>
+          「▶ 再生確認」で聴いて、よければ「💾 保存する」から <b>MP3(おすすめ・軽量)</b> か <b>WAV(本番用・高音質)</b> を選んで保存📥<br>
           ファイル名は編集内容から自動でつきますが、その場で変更もできます✏️</p>
         </div>
         <div class="help-step">
@@ -506,7 +563,7 @@
     <h2>曲を読み込もう！</h2>
     <p>MP3・WAV・M4A などOK<br>音の高さはそのままで、テンポだけ変えられます</p>
     <div class="step-badge">STEP 1</div>
-    <label class="file-btn">
+    <label class="file-btn" id="fileBtnLabel">
       <span class="file-btn-emoji">📂</span>
       <span class="file-btn-text">
         <b>曲のファイルを選ぶ</b>
@@ -514,6 +571,10 @@
       </span>
       <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.caf,.aiff,.flac">
     </label>
+    <div class="loading-box hidden" id="loadingBox">
+      <div class="spinner"></div>
+      <span id="loadingText">🎵 曲を読み込んでいます…</span>
+    </div>
 
     <div class="empty-extras">
       <label class="mono-toggle-row">
@@ -552,6 +613,10 @@
   <div id="mainUI" class="hidden">
 
     <div class="card">
+      <div class="song-header">
+        <div class="song-title" id="songTitle">🎵 曲名</div>
+        <div class="song-meta" id="songMeta">0:00.0</div>
+      </div>
       <div class="wave-wrap">
         <canvas id="wave"></canvas>
         <div class="playhead-line" id="playheadLine"></div>
@@ -562,13 +627,17 @@
         <input type="range" id="seekBar" min="0" max="1000" value="0" step="10">
       </div>
       <div class="seek-time" id="seekTimeLabel">0:00.0 / 0:00.0</div>
+      <div class="jump-row">
+        <button id="jumpBackBtn" data-jump="-3">↺ −3秒</button>
+        <button id="jumpFwdBtn" data-jump="3">＋3秒 ↻</button>
+      </div>
       <button class="compare-btn hidden" id="compareBtn">🔄 変更前の音と聴き比べる</button>
       <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生しています</div>
       <div class="tap-hint hidden" id="tapHint">👆 上の波形をタップして <b id="tapHintTarget">開始位置</b> を決めてください</div>
       <button class="apply-btn hidden" id="resetSelectionBtn" style="margin-top:8px;background:#232840;color:#9096a8;">選択をやり直す</button>
     </div>
 
-    <div class="step-bar" id="stepBar"></div>
+    <div class="step-tabs" id="stepBar"></div>
 
     <div id="regionPicker" class="hidden">
       <div class="time-inputs">
@@ -625,7 +694,8 @@
         <label class="pct-extend"><input type="checkbox" data-extend="global">
           <span>16%より大きく変えたい(最大50%まで)</span></label>
         <div class="len-preview" id="globalPreview"></div>
-        <button class="apply-btn" id="applyGlobalBtn">曲全体に適用</button>
+        <div class="pending-note hidden" id="globalPendingNote">👇 下のボタンを押すと、この速さに変わります</div>
+        <button class="apply-btn" id="applyGlobalBtn">✨ 曲全体に適用する</button>
       </div>
 
       <div class="card hidden" id="scopeRegion">
@@ -668,10 +738,14 @@
       <div class="step-body hidden" id="body3">
       <div class="card">
         <div class="step-guide" id="guide3"></div>
+        <div class="quick-row">
+          <button id="quickCutBeforeBtn" data-quick-cut="before">◀ 再生位置より前をカット<small>イントロをまるごと消す</small></button>
+          <button id="quickCutAfterBtn" data-quick-cut="after">再生位置より後をカット ▶<small>後奏をまるごと消す</small></button>
+        </div>
         <div class="step-slot" data-slot="3"></div>
         <div class="len-preview" id="cutPreview"></div>
         <button class="apply-btn btn-cut" id="cutRegionBtn">🗑 この区間をカット</button>
-        <div class="step-tip">💡 イントロを切るなら <b>0:00.0 〜 好きな位置</b>、後奏を切るなら <b>好きな位置 〜 曲の最後</b> を指定してください</div>
+        <div class="step-tip">💡 かんたんカット：聴きながら位置を決めて上のボタン、または波形で好きな区間を選べます</div>
       </div>
       <button class="step-cancel" data-cancel="3">↩︎ やっぱり使わない</button>
       </div>
@@ -693,6 +767,10 @@
       <div class="step-body hidden" id="body4">
       <div class="card">
         <div class="step-guide" id="guide4"></div>
+        <div class="quick-row">
+          <button id="quickFadeInBtn" data-quick-fade="in3">🔈 曲の頭を3秒フェードイン<small>1タップで自然に始める</small></button>
+          <button id="quickFadeOutBtn" data-quick-fade="out5">🔉 曲の終わりを5秒フェードアウト<small>1タップで自然に終える</small></button>
+        </div>
         <div class="step-slot" data-slot="4"></div>
         <div class="len-preview" id="fadePreview"></div>
         <div class="fade-actions">
@@ -714,7 +792,7 @@
       <div class="step-q"><span class="n">STEP 5</span>🎉 できあがり！</div>
       <div class="card">
         <div class="done-summary" id="doneSummary"></div>
-        <div class="step-tip">下の <b>▶ 再生確認</b> で聴いて、よければ <b>💾 書き出し</b> で保存してください。<br>直したいところは「◀ 戻る」で前のステップに戻れます</div>
+        <div class="step-tip">下の <b>▶ 再生確認</b> で聴いて、よければ <b>💾 保存する</b> で保存してください。<br>直したいところは上のタブや「◀ 戻る」でいつでも戻れます</div>
       </div>
       <div class="step-nav">
         <button class="nav-back" data-goto="4">◀ 戻る</button>
@@ -732,15 +810,15 @@
 </div>
 
 <div class="footer-bar hidden" id="footerBar">
-  <button class="btn-reset" id="resetBtn">↺</button>
+  <button class="btn-reset" id="resetBtn">↺ 全リセット</button>
   <button class="btn-play" id="playBtn" disabled>▶ 再生確認</button>
-  <button class="btn-save" id="saveBtn" disabled>💾 書き出し</button>
+  <button class="btn-save" id="saveBtn" disabled>💾 保存する</button>
 </div>
 
 <div class="help-overlay" id="exportOverlay">
-  <div class="help-panel" style="max-height:auto;">
+  <div class="help-panel">
     <div class="help-head">
-      <span>💾 書き出し形式を選ぶ</span>
+      <span>💾 保存形式を選ぶ</span>
       <button class="help-close" id="exportCloseBtn">✕</button>
     </div>
     <div class="help-body" style="padding-bottom: calc(20px + env(safe-area-inset-bottom));">
@@ -748,17 +826,17 @@
         <div class="lbl">📝 ファイル名</div>
         <div class="export-name-field">
           <input type="text" id="exportName" autocomplete="off" spellcheck="false" placeholder="ファイル名">
-          <span class="ext">.wav / .mp3</span>
+          <span class="ext">.mp3 / .wav</span>
         </div>
         <div class="export-name-hint">編集内容から自動でつけています。タップすれば自由に変えられます✏️</div>
       </div>
-      <button class="export-choice" id="exportWavBtn">
-        <div class="export-choice-title">🎼 WAV(高音質)</div>
-        <div class="export-choice-sub">音質そのまま。ファイルは大きめ(3分の曲で約30MB)</div>
+      <button class="export-choice recommended" id="exportMp3Btn">
+        <div class="export-choice-title">📦 MP3（軽量）<span class="rec-tag">おすすめ</span></div>
+        <div class="export-choice-sub">普段の稽古・スマホ再生・LINE共有にぴったり（約1/10サイズ）</div>
       </button>
-      <button class="export-choice" id="exportMp3Btn">
-        <div class="export-choice-title">📦 MP3(軽量)</div>
-        <div class="export-choice-sub">ファイルサイズ約1/10。LINE等で送るのに便利</div>
+      <button class="export-choice" id="exportWavBtn">
+        <div class="export-choice-title">🎼 WAV（本番・高音質）</div>
+        <div class="export-choice-sub">音質そのまま。発表会CD焼き・劇場持ち込み向け（3分で約30MB）</div>
       </button>
       <div class="hidden" id="exportProgressWrap">
         <div class="export-progress" id="exportProgress">変換中...</div>
@@ -1937,6 +2015,7 @@ class PitchShifter {
       multiTouchActive = true;
       lastMultiTouchAt = Date.now();
       if (typeof disarmHome === 'function') disarmHome(); // ズーム操作で「戻る?」状態にしない
+      if (typeof disarmReset === 'function') disarmReset();
     }
   }, { passive: true, capture: true });
   document.addEventListener('touchmove', (e) => {
@@ -2041,6 +2120,9 @@ class PitchShifter {
 
   const fileInput = el('fileInput');
   const homeBtn = el('homeBtn');
+  const navHome2 = el('navHome2');
+  const loadingBox = el('loadingBox');
+  const songTitle = el('songTitle'), songMeta = el('songMeta');
   const monoModeToggle = el('monoModeToggle');
   const waveCanvas = el('wave');
   const timeLabels = el('timeLabels');
@@ -2050,6 +2132,7 @@ class PitchShifter {
   const appliedList = el('appliedList');
   const globalToggle = el('globalToggle'), globalPct = el('globalPct'), globalLabel = el('globalLabel');
   const applyGlobalBtn = el('applyGlobalBtn');
+  const globalPendingNote = el('globalPendingNote');
   const statusBar = el('statusBar'), statusText = el('statusText');
   const playBtn = el('playBtn'), saveBtn = el('saveBtn'), resetBtn = el('resetBtn');
 
@@ -2082,10 +2165,51 @@ class PitchShifter {
     regionPicker.classList.toggle('hidden', !slot);
   }
 
-  // 各ステップは最初「使う / 使わない」の二択だけを見せる。
-  // 「使う」を押すと編集の操作盤が出る(stepOpen[n] = true)。
-  const stepOpen = { 2:false, 3:false, 4:false };
+  // STEP2(スピード変更)は最もよく使うので最初から開いておき、STEP3/4は二択から始める
+  const stepOpen = { 2:true, 3:false, 4:false };
   let arrivedStep = null;   // 「今いるステップに入った」瞬間を見分けるため
+
+  const STEP_META = [
+    { step: 2, num: '①', label: '速さ' },
+    { step: 3, num: '②', label: 'カット' },
+    { step: 4, num: '③', label: 'フェード' },
+    { step: 5, num: '④', label: '保存' }
+  ];
+
+  function renderStepTabs() {
+    if (!stepBar) return;
+    stepBar.innerHTML = '';
+    STEP_META.forEach(m => {
+      const b = document.createElement('button');
+      const done = stepHasEdit(m.step);
+      if (m.step === currentStep) b.className = 'now';
+      else if (done) b.className = 'done';
+      b.dataset.goto = String(m.step);
+      b.innerHTML = '<span class="st-num">' + (done ? '✓ ' : '') + m.num + '</span><span>' + m.label + '</span>';
+      stepBar.appendChild(b);
+    });
+  }
+
+  function updateSongMeta() {
+    if (!songTitle || !songMeta) return;
+    if (!state.audioBuffer) return;
+    songTitle.textContent = '🎵 ' + (state.sourceName || '曲');
+    const orig = state.audioBuffer.duration;
+    const proc = state.processedBuffer ? state.processedBuffer.duration : orig;
+    songMeta.textContent = Math.abs(proc - orig) >= 0.1
+      ? fmtTime(orig) + ' → ' + fmtTime(proc)
+      : fmtTime(orig);
+  }
+
+  function renderGlobalPending() {
+    if (!globalPendingNote || !applyGlobalBtn) return;
+    const pct = parseInt(globalPct.value, 10);
+    const matchesApplied = !!state.globalEdit && state.globalEdit.dir === globalDir && state.globalEdit.pct === pct;
+    const showPending = !matchesApplied;
+    globalPendingNote.classList.toggle('hidden', !showPending);
+    applyGlobalBtn.classList.toggle('pending', showPending);
+    applyGlobalBtn.textContent = matchesApplied ? '✓ この速さで適用済み' : '✨ 曲全体に適用する';
+  }
 
   function stepHasEdit(n) {
     if (n === 2) return state.edits.some(e => e.type !== 'cut') || !!state.globalEdit;
@@ -2133,6 +2257,8 @@ class PitchShifter {
         navNext.classList.toggle('done', stepHasEdit(s));
       }
     }
+    renderStepTabs();
+    renderGlobalPending();
   }
 
   function openStep(n) {
@@ -2178,25 +2304,19 @@ class PitchShifter {
     tapHint.classList.toggle('hidden', !usesRegion);
     resetSelectionBtn.classList.toggle('hidden', !usesRegion);
     updateResetBtnLabel();
-    // 進み具合のバー
-    stepBar.innerHTML = '';
-    for (let s = FIRST_STEP; s <= LAST_STEP; s++) {
-      const i = document.createElement('i');
-      if (s < currentStep) i.className = 'done';
-      else if (s === currentStep) i.className = 'now';
-      stepBar.appendChild(i);
-    }
+    // 進み具合のタブ(タップで直接移動可能)
+    renderStepTabs();
     if (currentStep === 5) renderDoneSummary();
     if (currentStep === 4) updateFadePreview();
     if (currentStep === 3) updateCutPreview();
-    if (currentStep === 2) { updateGlobalPreview(); updateRegionPreview(); }
+    if (currentStep === 2) { updateGlobalPreview(); updateRegionPreview(); renderGlobalPending(); }
     if (state.audioBuffer) drawWave(state.audioBuffer);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-goto]');
-    if (!btn) return;
+    if (!btn || inGesture()) return;
     goStep(parseInt(btn.dataset.goto, 10));
   });
 
@@ -2248,7 +2368,9 @@ class PitchShifter {
   }
 
   function fmtTime(sec) {
-    const m = Math.floor(sec/60), s = (sec%60).toFixed(1).padStart(4,'0');
+    const totalTenths = Math.round(Math.max(0, sec || 0) * 10);
+    const m = Math.floor(totalTenths / 600);
+    const s = ((totalTenths % 600) / 10).toFixed(1).padStart(4, '0');
     return m + ':' + s;
   }
 
@@ -2331,7 +2453,8 @@ class PitchShifter {
       var a = Math.round(originalToTempo(f.start) * sr);
       var b = Math.round(originalToTempo(f.end) * sr);
       a = Math.max(0, Math.min(len, a));
-      b = Math.max(a + 1, Math.min(len, b));
+      b = Math.max(0, Math.min(len, b));
+      if (b <= a) continue; // カット済み等で幅が0になった場合はスキップ(1サンプル無音ノイズ防止)
       var span = b - a;
       if (f.dir === 'in') {
         for (var q=0;q<span;q++) gain[a+q] *= fadeGain(q / span);
@@ -2448,7 +2571,7 @@ class PitchShifter {
     box.innerHTML = lenRow('曲全体', nowTotal, afterTotal);
   }
 
-  function updatePreviews() { updateRegionPreview(); updateGlobalPreview(); updateCutPreview(); updateFadePreview(); updateResetBtnLabel(); if (typeof renderStepMode === 'function') renderStepMode(); }
+  function updatePreviews() { updateRegionPreview(); updateGlobalPreview(); updateCutPreview(); updateFadePreview(); updateResetBtnLabel(); updateSongMeta(); if (typeof renderStepMode === 'function') renderStepMode(); if (currentStep === 5) renderDoneSummary(); }
 
   // ---------- 書き出しファイル名 ----------
   // 拡張子を落として、元の曲名だけ取り出す
@@ -2526,10 +2649,12 @@ class PitchShifter {
   fileInput.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const arrayBuf = await file.arrayBuffer();
-    e.target.value = ''; // 同じ曲をもう一度選んでも読み込めるように(値が同じだとchangeが飛ばないブラウザがある)
+    if (loadingBox) loadingBox.classList.remove('hidden');
+    fileInput.disabled = true;
     try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const arrayBuf = await file.arrayBuffer();
+      e.target.value = ''; // 同じ曲をもう一度選んでも読み込めるように(値が同じだとchangeが飛ばないブラウザがある)
       let buf = await audioCtx.decodeAudioData(arrayBuf);
       if (monoModeToggle.checked) {
         buf = downmixToMono(buf);
@@ -2537,6 +2662,7 @@ class PitchShifter {
       } else if (buf.duration > 180 && buf.numberOfChannels > 1) {
         showToast('長めの曲です。処理が重い/落ちる場合は「省メモリモード」を試してください(曲選択画面のチェックボックス)', 6000);
       }
+      if (typeof cancelActiveWorker === 'function') cancelActiveWorker();
       state.audioBuffer = buf;
       state.tempoBuffer = buf;
       state.processedBuffer = buf;
@@ -2558,6 +2684,7 @@ class PitchShifter {
       compareNote.classList.add('hidden');
       if (typeof resetStepUI === 'function') resetStepUI();
       goStep(FIRST_STEP);
+      updateSongMeta();
       updateTapHint();
       updatePreviews();
       drawWave(buf);
@@ -2568,12 +2695,15 @@ class PitchShifter {
       renderAppliedList();
       updatePlayExportState();
     } catch (err) {
+      e.target.value = '';
       showToast('この音声ファイルを読み込めませんでした。別のファイル形式で試してください。');
+    } finally {
+      if (loadingBox) loadingBox.classList.add('hidden');
+      fileInput.disabled = false;
     }
   });
 
-  // ホームボタン: 曲選択画面に戻る(現在の編集内容は破棄)
-  // ピンチズームの直後などに誤タップで全部消えてしまうのを防ぐため、2回タップで確定する
+  // ホームボタン・曲を選び直すボタン: 曲選択画面に戻る(編集がある時は2回タップで確定)
   let homeArmed = false, homeArmTimer = null;
   function disarmHome() {
     if (!homeArmed) return;
@@ -2581,23 +2711,17 @@ class PitchShifter {
     homeArmed = false;
     homeBtn.textContent = '🏠';
     homeBtn.classList.remove('armed');
+    if (navHome2) navHome2.textContent = '◀ 曲を選び直す';
   }
-  onSafeTap(homeBtn, () => {
-    if (!homeArmed) {
-      homeArmed = true;
-      homeBtn.textContent = '戻る?';
-      homeBtn.classList.add('armed');
-      showToast('曲選択に戻ると編集内容は消えます。戻るにはもう一度タップしてください');
-      homeArmTimer = setTimeout(() => {
-        homeArmed = false; homeBtn.textContent = '🏠'; homeBtn.classList.remove('armed');
-      }, 3500);
-      return;
-    }
+  function doReturnHome() {
     clearTimeout(homeArmTimer);
     homeArmed = false;
     homeBtn.textContent = '🏠';
     homeBtn.classList.remove('armed');
+    if (navHome2) navHome2.textContent = '◀ 曲を選び直す';
+    if (typeof cancelActiveWorker === 'function') cancelActiveWorker();
     if (typeof stopPlayback === 'function') stopPlayback();
+    setProcessing(false);
     state.audioBuffer = null;
     state.processedBuffer = null;
     state.tempoBuffer = null;
@@ -2612,22 +2736,48 @@ class PitchShifter {
     fileInput.value = '';
     if (typeof resetStepUI === 'function') resetStepUI();
     renderAppliedList();
-  });
+  }
+  function handleReturnHome() {
+    if (!hasAnyEdit() && !state.isProcessing) {
+      doReturnHome();
+      return;
+    }
+    if (!homeArmed) {
+      homeArmed = true;
+      homeBtn.textContent = '戻る?';
+      homeBtn.classList.add('armed');
+      if (navHome2) navHome2.textContent = 'もう一度押すと戻る';
+      showToast('曲選択に戻ると編集内容は消えます。戻るにはもう一度タップしてください');
+      homeArmTimer = setTimeout(disarmHome, 3500);
+      return;
+    }
+    doReturnHome();
+  }
+  onSafeTap(homeBtn, handleReturnHome);
+  if (navHome2) onSafeTap(navHome2, handleReturnHome);
 
   // confirmダイアログは埋め込み環境でブロックされるため、2回タップで確定する方式にする
   let resetArmed = false, resetArmTimer = null;
-  resetBtn.addEventListener('click', () => {
-    if (!state.audioBuffer) return;
-    if (!resetArmed) {
-      resetArmed = true;
-      resetBtn.textContent = 'もう一度で全消去';
-      showToast('全ての変更を取り消します。確定するにはもう一度タップしてください');
-      resetArmTimer = setTimeout(() => { resetArmed = false; resetBtn.textContent = '↺'; }, 3500);
-      return;
-    }
+  function disarmReset() {
+    if (!resetArmed) return;
     clearTimeout(resetArmTimer);
     resetArmed = false;
-    resetBtn.textContent = '↺';
+    resetBtn.textContent = '↺ 全リセット';
+    resetBtn.classList.remove('armed');
+  }
+  onSafeTap(resetBtn, () => {
+    if (!state.audioBuffer || state.isProcessing) return;
+    if (!hasAnyEdit()) { showToast('取り消す変更はまだありません'); return; }
+    if (!resetArmed) {
+      resetArmed = true;
+      resetBtn.textContent = 'もう一度で消去';
+      resetBtn.classList.add('armed');
+      showToast('全ての変更を取り消します。確定するにはもう一度タップしてください');
+      resetArmTimer = setTimeout(disarmReset, 3500);
+      return;
+    }
+    disarmReset();
+    if (typeof cancelActiveWorker === 'function') cancelActiveWorker();
     if (typeof stopPlayback === 'function') stopPlayback();
     if (typeof setCompare === 'function') setCompare(false);
     state.edits = [];
@@ -2639,6 +2789,7 @@ class PitchShifter {
     updateSeekUI(0);
     renderAppliedList();
     updatePlayExportState();
+    if (typeof refreshExportName === 'function') refreshExportName();
     drawWave(state.audioBuffer);            // 消えていたカット部分を戻す
     showToast('全ての変更を取り消しました');
   });
@@ -2678,6 +2829,26 @@ class PitchShifter {
       const inSel = regionStepActive() && !isNaN(sv) && !isNaN(ev) && t >= Math.min(sv,ev) && t <= Math.max(sv,ev) && Math.abs(ev-sv) > 0.01;
       ctx.fillStyle = cutBar ? 'rgba(120,70,90,0.55)' : (inSel ? '#ff8ad1' : '#3a4160');
       ctx.fillRect(i*barW+0.5, (cssHeight-h)/2, Math.max(1, barW-1), h);
+    }
+    // 適用済みの「区間スピード変更」を波形に色付き帯で示す(遅く=青紫 / 速く=オレンジ)
+    const durSp = buffer.duration;
+    for (let si=0; si<state.edits.length; si++) {
+      const ed = state.edits[si];
+      if (ed.type === 'cut') continue;
+      const x1 = (ed.start/durSp)*cssWidth, x2 = (ed.end/durSp)*cssWidth;
+      const w = Math.max(2, x2 - x1);
+      const isSlow = ed.dir === 'slow';
+      ctx.fillStyle = isSlow ? 'rgba(99,102,241,0.22)' : 'rgba(249,115,22,0.22)';
+      ctx.fillRect(x1, 0, w, cssHeight);
+      ctx.strokeStyle = isSlow ? 'rgba(129,140,248,0.85)' : 'rgba(251,146,60,0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x1 + 0.5, 0.5, Math.max(1, w - 1), cssHeight - 1);
+      if (w > 46) {
+        ctx.fillStyle = isSlow ? '#c7d2fe' : '#fed7aa';
+        ctx.font = 'bold 11px sans-serif';
+        const lbl = ed.pct + '%' + (isSlow ? '遅く' : '速く');
+        ctx.fillText(lbl, x1 + 4, cssHeight - 8);
+      }
     }
     // フェード区間は色付きの帯で示す
     for (let fi=0; fi<state.fades.length; fi++) {
@@ -2769,7 +2940,8 @@ class PitchShifter {
     resetSelectionBtn.textContent = undoCut ? '↩︎ 選択をやり直す（カットも元に戻す）' : '選択をやり直す';
     resetSelectionBtn.style.color = undoCut ? '#ffc2ce' : '#9096a8';
   }
-  resetSelectionBtn.addEventListener('click', () => {
+  onSafeTap(resetSelectionBtn, () => {
+    if (state.isProcessing) return;
     // STEP3(カット)でだけ、カットも取り消して波形を元に戻す
     const undoCut = (currentStep === 3 && hasCutEdit());
     if (undoCut) {
@@ -2821,7 +2993,14 @@ class PitchShifter {
       setTimeVal(startInput, t);
       state.selecting = 'end';
     } else {
-      setTimeVal(endInput, t);
+      const sv = getTimeVal(startInput);
+      // 右→左の順にタップしても、自動で開始<終了に揃える
+      if (!isNaN(sv) && t < sv) {
+        setTimeVal(startInput, t);
+        setTimeVal(endInput, sv);
+      } else {
+        setTimeVal(endInput, t);
+      }
       state.selecting = 'start';
     }
     updateTapHint();
@@ -2886,6 +3065,7 @@ class PitchShifter {
     updateGlobalPreview();
     syncPresets('global');
     globalLabel.textContent = `全体を ${globalPct.value}% ${globalDir==='slow'?'遅く':'速く'}する`;
+    renderGlobalPending();
   }
 
   // ---------- 区間の位置を細かく決める ----------
@@ -2905,15 +3085,14 @@ class PitchShifter {
     drawWave(buf);
     updateRegionPreview();
     updateCutPreview();
+    updateFadePreview();
     return v;
   }
 
   // 再生位置から拾う(すでに適用済みの変更があっても元の曲の時刻に直す)
   function setCueFromPlayhead(which) {
     if (!state.audioBuffer) return;
-    const tProc = (playState === 'stopped')
-      ? (parseFloat(seekBar.value) / 1000 || 0)
-      : currentPlayPosition();
+    const tProc = currentSeekOrPlayPosition();
     const v = applyTimeChange(which, processedToOriginal(tProc));
     const names = { start: '開始', end: '終了' };
     showToast(names[which] + 'を ' + fmtTime(v) + ' にしました');
@@ -2974,8 +3153,9 @@ class PitchShifter {
     box.innerHTML = html;
   }
 
-  function addFade(dir) {
-    const sp = fadeSpanOf();
+  function addFade(dir, customSpan) {
+    if (state.isProcessing) return;
+    const sp = customSpan || fadeSpanOf();
     if (!sp) { showToast('フェードする区間を正しく指定してください'); return; }
     if (isCutSpan(sp.s, sp.e)) { showToast('その区間はカット済みなのでフェードをかけられません', 4000); return; }
     if (typeof stopPlayback === 'function') stopPlayback();
@@ -2993,7 +3173,40 @@ class PitchShifter {
   onSafeTap(el('fadeInBtn'), () => addFade('in'));
   onSafeTap(el('fadeOutBtn'), () => addFade('out'));
 
+  // カットされていない先頭・末尾の時刻を返す(ワンタップ定番フェード用)
+  function uncutBounds() {
+    const buf = state.audioBuffer;
+    if (!buf) return { head: 0, tail: 0 };
+    const cuts = state.edits.filter(e => e.type === 'cut').sort((a, b) => a.start - b.start);
+    let head = 0;
+    for (let i = 0; i < cuts.length; i++) {
+      if (cuts[i].start <= head + 0.02 && cuts[i].end > head) head = cuts[i].end;
+    }
+    let tail = buf.duration;
+    for (let i = cuts.length - 1; i >= 0; i--) {
+      if (cuts[i].end >= tail - 0.02 && cuts[i].start < tail) tail = cuts[i].start;
+    }
+    return { head, tail };
+  }
+  document.querySelectorAll('[data-quick-fade]').forEach(function (btn) {
+    onSafeTap(btn, function () {
+      if (!state.audioBuffer || state.isProcessing) return;
+      const b = uncutBounds();
+      if (b.tail - b.head < 0.2) { showToast('フェードできる長さがありません'); return; }
+      if (btn.dataset.quickFade === 'in3') {
+        const s = b.head, e = Math.min(b.tail, s + 3);
+        setTimeVal(startInput, s); setTimeVal(endInput, e);
+        addFade('in', { s, e });
+      } else {
+        const e = b.tail, s = Math.max(b.head, e - 5);
+        setTimeVal(startInput, s); setTimeVal(endInput, e);
+        addFade('out', { s, e });
+      }
+    });
+  });
+
   function removeFade(id) {
+    if (state.isProcessing) return;
     if (typeof stopPlayback === 'function') stopPlayback();
     state.fades = state.fades.filter(f => f.id !== id);
     if (state.audioBuffer) {
@@ -3010,7 +3223,7 @@ class PitchShifter {
 
   function resetStepUI() {
     startInput.value = ''; endInput.value = '';
-    stepOpen[2] = stepOpen[3] = stepOpen[4] = false;
+    stepOpen[2] = true; stepOpen[3] = stepOpen[4] = false;
     arrivedStep = null;
   }
 
@@ -3145,9 +3358,11 @@ class PitchShifter {
   });
 
   // ---------- 区間の適用 ----------
-  applyRegionBtn.addEventListener('click', () => {
-    const s = getTimeVal(startInput); let e = getTimeVal(endInput);
-    if (isNaN(s) || isNaN(e) || e <= s) { showToast('開始と終了の時間を正しく指定してください'); return; }
+  onSafeTap(applyRegionBtn, () => {
+    if (state.isProcessing || !state.audioBuffer) return;
+    let s = getTimeVal(startInput); let e = getTimeVal(endInput);
+    if (isNaN(s) || isNaN(e) || Math.abs(e - s) < 0.001) { showToast('開始と終了の時間を正しく指定してください'); return; }
+    if (e < s) { const tmp = s; s = e; e = tmp; setTimeVal(startInput, s); setTimeVal(endInput, e); }
     // 曲の長さを超える指定は曲尻に丸める(入力欄にも反映して、見た目と中身をズラさない)
     const songDur = state.audioBuffer ? state.audioBuffer.duration : 0;
     if (s >= songDur) { showToast('開始位置が曲の長さを超えています'); return; }
@@ -3155,7 +3370,7 @@ class PitchShifter {
     if (e - s < 0.3) { showToast('区間が短すぎます(0.3秒以上にしてください)'); return; }
     const ov = findOverlap(s, e);
     if (ov) { showToast('「' + describeEdit(ov) + '」と重なっています。先にその変更を ✕ で消してください', 6000); return; }
-    addRegionEdit(s, e, regionDir, parseInt(regionPct.value));
+    addRegionEdit(s, e, regionDir, parseInt(regionPct.value, 10));
   });
 
   // すでにある変更と重なっていたら、その変更を返す(重なりは音が壊れるので受け付けない)
@@ -3170,13 +3385,12 @@ class PitchShifter {
     return fmtTime(ed.start) + '〜' + fmtTime(ed.end) + (ed.type === 'cut' ? 'のカット' : 'の' + ed.pct + '%' + (ed.dir==='slow'?'遅く':'速く'));
   }
 
-  onSafeTap(el('cutRegionBtn'), () => {
+  function applyCutSpan(s, e) {
     const buf = state.audioBuffer;
-    if (!buf) return;
-    const s = getTimeVal(startInput);
-    let e = getTimeVal(endInput);
-    if (isNaN(s) || isNaN(e) || e <= s) { showToast('カットする区間を正しく指定してください'); return; }
-    if (e > buf.duration) { e = buf.duration; setTimeVal(endInput, e); }
+    if (!buf || state.isProcessing) return;
+    if (isNaN(s) || isNaN(e) || Math.abs(e - s) < 0.001) { showToast('カットする区間を正しく指定してください'); return; }
+    if (e < s) { const tmp = s; s = e; e = tmp; }
+    if (e > buf.duration) { e = buf.duration; }
     if (e - s < 0.1) { showToast('区間が短すぎます(0.1秒以上にしてください)'); return; }
     const ov = findOverlap(s, e);
     if (ov) { showToast('「' + describeEdit(ov) + '」と重なっています。先にその変更を ✕ で消してください', 6000); return; }
@@ -3189,20 +3403,38 @@ class PitchShifter {
     state.selecting = 'start';
     updateTapHint();
     renderAppliedList();
-    rebuildProcessedBuffer();
-    showToast('🗑 ' + fmtTime(s) + ' 〜 ' + fmtTime(e) + ' をカットしました');
+    rebuildProcessedBuffer('🗑 ' + fmtTime(s) + ' 〜 ' + fmtTime(e) + ' をカットしました');
+  }
+
+  onSafeTap(el('cutRegionBtn'), () => {
+    applyCutSpan(getTimeVal(startInput), getTimeVal(endInput));
+  });
+
+  document.querySelectorAll('[data-quick-cut]').forEach(function (btn) {
+    onSafeTap(btn, function () {
+      const buf = state.audioBuffer;
+      if (!buf || state.isProcessing) return;
+      const tOrig = processedToOriginal(currentSeekOrPlayPosition());
+      if (btn.dataset.quickCut === 'before') {
+        if (tOrig < 0.15) { showToast('先に再生バーで、カットしたい終わり位置まで進めてください', 4500); return; }
+        applyCutSpan(0, tOrig);
+      } else {
+        if (buf.duration - tOrig < 0.15) { showToast('先に再生バーで、カットしたい開始位置に合わせてください', 4500); return; }
+        applyCutSpan(tOrig, buf.duration);
+      }
+    });
   });
 
   function addRegionEdit(s, e, dir, pct) {
     state.edits.push({ id: editIdCounter++, type:'region', start:s, end:e, dir, pct });
     renderAppliedList();
-    rebuildProcessedBuffer();
+    rebuildProcessedBuffer('✓ ' + fmtTime(s) + '〜' + fmtTime(e) + ' を ' + pct + '%' + (dir==='slow'?'遅く':'速く') + 'しました！下の「▶ 再生確認」で聴けます');
   }
 
   function setGlobalEdit(dir, pct) {
     state.globalEdit = { dir, pct };
     renderAppliedList();
-    rebuildProcessedBuffer();
+    rebuildProcessedBuffer('✓ 曲全体を ' + pct + '%' + (dir==='slow'?'遅く':'速く') + 'しました！下の「▶ 再生確認」で聴けます');
   }
 
   function renderAppliedList() {
@@ -3224,7 +3456,7 @@ class PitchShifter {
         (f.dir === 'in' ? 'フェードイン' : 'フェードアウト') + '</b></span>';
       const x = document.createElement('button');
       x.className = 'x'; x.textContent = '✕';
-      x.addEventListener('click', () => removeFade(f.id));
+      onSafeTap(x, () => removeFade(f.id));
       chip.appendChild(x);
       appliedList.appendChild(chip);
     });
@@ -3236,7 +3468,8 @@ class PitchShifter {
         : `<span class="txt">${fmtTime(ed.start)} – ${fmtTime(ed.end)} を <b>${ed.pct}%${ed.dir==='slow'?'遅く':'速く'}</b></span>`;
       const x = document.createElement('button');
       x.className = 'x'; x.textContent = '✕';
-      x.addEventListener('click', () => {
+      onSafeTap(x, () => {
+        if (state.isProcessing) return;
         state.edits = state.edits.filter(e => e.id !== ed.id);
         renderAppliedList();
         rebuildProcessedBuffer();
@@ -3250,7 +3483,8 @@ class PitchShifter {
       chip.innerHTML = `<span class="txt">全体を <b>${state.globalEdit.pct}%${state.globalEdit.dir==='slow'?'遅く':'速く'}</b></span>`;
       const x = document.createElement('button');
       x.className = 'x'; x.textContent = '✕';
-      x.addEventListener('click', () => {
+      onSafeTap(x, () => {
+        if (state.isProcessing) return;
         state.globalEdit = null;
         renderAppliedList();
         rebuildProcessedBuffer();
@@ -3261,8 +3495,9 @@ class PitchShifter {
   }
 
   // グローバル調整は区間モードと統一し、明示的な「適用」ボタンで確定する
-  applyGlobalBtn.addEventListener('click', () => {
-    setGlobalEdit(globalDir, parseInt(globalPct.value));
+  onSafeTap(applyGlobalBtn, () => {
+    if (state.isProcessing || !state.audioBuffer) return;
+    setGlobalEdit(globalDir, parseInt(globalPct.value, 10));
   });
 
   // ---------- WSOLAタイムストレッチ処理 ----------
@@ -3349,7 +3584,7 @@ class PitchShifter {
     var finalChannels;
     if (edits.length === 0) {
       finalChannels = channels;
-      progress(Math.round(100*globalWeight));
+      if (!globalEdit) progress(100);
     } else {
       var sorted = edits.slice().sort(function(a,b){ return a.start-b.start; });
       var segments = [];
@@ -3439,9 +3674,14 @@ class PitchShifter {
     }
     if (globalEdit) {
       var speed = computeSpeed(globalEdit.dir, globalEdit.pct);
+      // 曲全体の変更でも冒頭に助走(preIn)を入れて1音目の頭切れを防ぐ
+      var xfGlobal = Math.round(sampleRate * 0.05);
+      var preInGlobal = Math.min(xfGlobal, finalChannels[0].length);
+      var gStart = edits.length === 0 ? 0 : 70;
+      var gSpan = edits.length === 0 ? 100 : 30;
       finalChannels = wsolaStretch(finalChannels, speed, sampleRate, function(frac) {
-        progress(Math.round(70 + frac*30));
-      });
+        progress(Math.round(gStart + frac*gSpan));
+      }, finalChannels[0].length, 0, preInGlobal);
     }
     // クリップ歪み(バリバリ音)防止: 処理でピークが上限を超えた場合は全体を下げる
     var peak = 0;
@@ -3479,12 +3719,20 @@ class PitchShifter {
   try { workerURL = URL.createObjectURL(workerBlob); } catch(e) { workerURL = null; }
 
   let renderGeneration = 0;
+  let activeWorker = null;
+  let activeWorkerTimeout = null;
 
-  function rebuildProcessedBuffer() {
+  function cancelActiveWorker() {
+    renderGeneration++;
+    if (activeWorkerTimeout) { clearTimeout(activeWorkerTimeout); activeWorkerTimeout = null; }
+    if (activeWorker) { try { activeWorker.terminate(); } catch(e){} activeWorker = null; }
+  }
+
+  function rebuildProcessedBuffer(doneToast) {
     if (!state.audioBuffer) return;
     // 編集し直したら「変更後」の音に戻す(古い比較状態を持ち越さない)
     if (typeof setCompare === 'function') setCompare(false);
-    renderGeneration++;
+    cancelActiveWorker();
     const myGen = renderGeneration;
     if (typeof stopPlayback === 'function') stopPlayback();
     if (state.edits.length === 0 && !state.globalEdit) {
@@ -3492,7 +3740,12 @@ class PitchShifter {
       buildFinalBuffer();
       seekBar.max = Math.round(state.processedBuffer.duration * 1000);
       updateSeekUI(0);
+      setProcessing(false);
       updatePlayExportState();
+      updateSongMeta();
+      if (currentStep === 5) renderDoneSummary();
+      drawWave(state.audioBuffer);
+      if (typeof refreshExportName === 'function') refreshExportName();
       return;
     }
     setProcessing(true, '処理中... 0%');
@@ -3502,6 +3755,7 @@ class PitchShifter {
     const editsPayload = state.edits.map(({start,end,dir,pct,type}) => ({start,end,dir,pct,type}));
 
     function applyResult(outCh, sampleRate) {
+      if (myGen !== renderGeneration || !state.audioBuffer) return;
       const buf = audioCtx.createBuffer(outCh.length, outCh[0].length, sampleRate);
       for (let c=0;c<outCh.length;c++) buf.copyToChannel(outCh[c], c);
       state.tempoBuffer = buf;
@@ -3510,7 +3764,11 @@ class PitchShifter {
       updateSeekUI(0);
       setProcessing(false);
       updatePlayExportState();
+      updateSongMeta();
+      if (currentStep === 5) renderDoneSummary();
+      if (typeof refreshExportName === 'function') refreshExportName();
       drawWave(state.audioBuffer);
+      if (doneToast) showToast(doneToast, 4500);
     }
 
     // メインスレッドフォールバック(Workerが使えない/失敗した環境用)
@@ -3518,12 +3776,12 @@ class PitchShifter {
     function runMainThreadFallback() {
       setProcessing(true, '処理中...(この環境では画面が数秒固まることがあります)');
       setTimeout(() => {
-        if (myGen !== renderGeneration) return;
+        if (myGen !== renderGeneration || !state.audioBuffer) return;
         try {
           const freshChannels = [];
           for (let c=0;c<src.numberOfChannels;c++) freshChannels.push(src.getChannelData(c).slice());
           const out = processAllEdits(freshChannels, src.sampleRate, editsPayload, state.globalEdit, () => {});
-          if (myGen !== renderGeneration) return;
+          if (myGen !== renderGeneration || !state.audioBuffer) return;
           applyResult(out, src.sampleRate);
         } catch (err) {
           console.warn('処理エラー:', err);
@@ -3550,8 +3808,11 @@ class PitchShifter {
       return;
     }
 
-    const safetyTimeout = setTimeout(() => {
+    activeWorker = worker;
+    activeWorkerTimeout = setTimeout(() => {
       if (myGen !== renderGeneration) return;
+      activeWorkerTimeout = null;
+      if (activeWorker === worker) activeWorker = null;
       setProcessing(false);
       showToast('処理に時間がかかりすぎたため中断しました。区間を短くするか、もう一度お試しください。');
       worker.terminate();
@@ -3559,7 +3820,8 @@ class PitchShifter {
 
     worker.onerror = (err) => {
       if (myGen !== renderGeneration) { worker.terminate(); return; }
-      clearTimeout(safetyTimeout);
+      if (activeWorkerTimeout) { clearTimeout(activeWorkerTimeout); activeWorkerTimeout = null; }
+      if (activeWorker === worker) activeWorker = null;
       worker.terminate();
       // 実行時にWorkerがブロックされる環境(一部のプレビュー等)。以後はWorkerを試さない
       workerBroken = true;
@@ -3572,7 +3834,8 @@ class PitchShifter {
       if (e.data.type === 'progress') {
         setProcessing(true, `処理中... ${e.data.pct}%`);
       } else if (e.data.type === 'done') {
-        clearTimeout(safetyTimeout);
+        if (activeWorkerTimeout) { clearTimeout(activeWorkerTimeout); activeWorkerTimeout = null; }
+        if (activeWorker === worker) activeWorker = null;
         applyResult(e.data.channels, e.data.sampleRate);
         worker.terminate();
       }
@@ -3588,7 +3851,9 @@ class PitchShifter {
     state.isProcessing = on;
     statusBar.classList.toggle('show', on);
     if (text) statusText.textContent = text;
-    applyRegionBtn.disabled = on;
+    ['applyRegionBtn','applyGlobalBtn','cutRegionBtn','fadeInBtn','fadeOutBtn',
+     'resetBtn','quickCutBeforeBtn','quickCutAfterBtn','quickFadeInBtn','quickFadeOutBtn'
+    ].forEach(id => { const b = el(id); if (b) b.disabled = on; });
     saveBtn.disabled = on || !state.processedBuffer;
     updatePlayExportState();
   }
@@ -3608,6 +3873,7 @@ class PitchShifter {
 
   let playState = 'stopped'; // 'stopped' | 'playing' | 'paused'
   let playbackOffset = 0;     // 現在のsourceが開始した位置(秒)
+  let pausedPosition = 0;     // 一時停止した位置(秒)
   let sourceStartCtxTime = 0; // その時のaudioCtx.currentTime
   let sourceToken = 0;        // stop()による古いonended発火を無視するための世代管理
   let isScrubbing = false;
@@ -3631,14 +3897,19 @@ class PitchShifter {
     if (!hasEdits && compareOriginal) setCompare(false);
   }
 
+  function currentSeekOrPlayPosition() {
+    if (playState === 'playing') return currentPlayPosition();
+    if (playState === 'paused') return pausedPosition;
+    return parseFloat(seekBar.value) / 1000 || 0;
+  }
+
   function setCompare(on) {
     if (!state.audioBuffer || !state.processedBuffer) return;
     if (compareOriginal === on) return;
-    const from = playBuffer();
     const wasPlaying = (playState === 'playing');
-    // 変更前と変更後で長さが違うので、同じ「曲の何割の位置」に合わせる
-    const frac = (from && from.duration > 0)
-      ? Math.max(0, Math.min(1, currentPlayPosition() / from.duration)) : 0;
+    const curPos = currentSeekOrPlayPosition();
+    // 同じフレーズの位置へ正確に変換(カットや区間変更があっても同じ音の場所へ合わせる)
+    const mapped = on ? processedToOriginal(curPos) : originalToTempo(curPos);
 
     stopPlayback();
     compareOriginal = on;
@@ -3648,7 +3919,7 @@ class PitchShifter {
 
     const to = playBuffer();
     seekBar.max = Math.round(to.duration * 1000);
-    const pos = frac * to.duration;
+    const pos = Math.max(0, Math.min(to.duration, mapped));
     updateSeekUI(pos);
     seekBar.value = Math.round(pos * 1000);
     if (state.audioBuffer) drawWave(state.audioBuffer); // カット部分の見え方が変わる
@@ -3659,6 +3930,7 @@ class PitchShifter {
 
   function currentPlayPosition() {
     if (playState === 'stopped') return 0;
+    if (playState === 'paused') return pausedPosition;
     return playbackOffset + (audioCtx.currentTime - sourceStartCtxTime);
   }
 
@@ -3714,6 +3986,7 @@ class PitchShifter {
     if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
     cancelAnimationFrame(phRAF);
     playState = 'stopped';
+    pausedPosition = 0;
     playBtn.textContent = '▶ 再生確認';
     updateSeekUI(0);
   }
@@ -3724,44 +3997,84 @@ class PitchShifter {
     sourceToken++;
     const myToken = sourceToken;
     if (playSource) { try { playSource.stop(); } catch(e){} playSource = null; }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
     const dur = buf.duration;
-    const off = Math.max(0, Math.min(dur - 0.02, offsetSec));
-    playSource = audioCtx.createBufferSource();
-    playSource.buffer = buf;
-    playSource.connect(audioCtx.destination);
-    playSource.onended = () => {
-      if (myToken !== sourceToken) return; // 意図的なstop()による発火は無視
-      playState = 'stopped';
-      playBtn.textContent = '▶ 再生確認';
-      playSource = null;
-      cancelAnimationFrame(phRAF);
-      updateSeekUI(0);
-    };
-    playbackOffset = off;
-    sourceStartCtxTime = audioCtx.currentTime;
-    playSource.start(0, off);
-    playState = 'playing';
-    playBtn.textContent = '⏸ 一時停止';
-    updateSeekUI(off);
-    startPlayheadLoop();
+    const off = Math.max(0, Math.min(Math.max(0, dur - 0.02), offsetSec));
+    function startSource() {
+      if (myToken !== sourceToken) return;
+      playSource = audioCtx.createBufferSource();
+      playSource.buffer = buf;
+      playSource.connect(audioCtx.destination);
+      playSource.onended = () => {
+        if (myToken !== sourceToken) return; // 意図的なstop()による発火は無視
+        playState = 'stopped';
+        pausedPosition = 0;
+        playBtn.textContent = '▶ 再生確認';
+        playSource = null;
+        cancelAnimationFrame(phRAF);
+        updateSeekUI(0);
+      };
+      playbackOffset = off;
+      pausedPosition = off;
+      sourceStartCtxTime = audioCtx.currentTime;
+      playSource.start(0, off);
+      playState = 'playing';
+      playBtn.textContent = '⏸ 一時停止';
+      updateSeekUI(off);
+      startPlayheadLoop();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(startSource).catch(startSource);
+    } else {
+      startSource();
+    }
   }
 
-  playBtn.addEventListener('click', () => {
-    if (!playBuffer()) return;
+  onSafeTap(playBtn, () => {
+    if (!playBuffer() || state.isProcessing) return;
     if (playState === 'stopped') {
       playFromOffset(parseFloat(seekBar.value) / 1000 || 0);
     } else if (playState === 'playing') {
+      pausedPosition = currentPlayPosition();
       audioCtx.suspend();
       playState = 'paused';
       playBtn.textContent = '▶ 再開';
       cancelAnimationFrame(phRAF);
+      updateSeekUI(pausedPosition);
     } else if (playState === 'paused') {
-      audioCtx.resume();
-      playState = 'playing';
-      playBtn.textContent = '⏸ 一時停止';
-      startPlayheadLoop();
+      if (!playSource) {
+        playFromOffset(pausedPosition);
+        return;
+      }
+      audioCtx.resume().then(() => {
+        if (playState !== 'paused') return;
+        playState = 'playing';
+        playBtn.textContent = '⏸ 一時停止';
+        startPlayheadLoop();
+      });
     }
+  });
+
+  // −3秒 / ＋3秒 のちょい戻し・早送り(稽古中の聴き直し用)
+  document.querySelectorAll('[data-jump]').forEach(function (btn) {
+    onSafeTap(btn, function () {
+      const buf = playBuffer();
+      if (!buf || state.isProcessing) return;
+      const delta = parseFloat(btn.dataset.jump);
+      const next = Math.max(0, Math.min(buf.duration, currentSeekOrPlayPosition() + delta));
+      if (playState === 'playing') {
+        playFromOffset(next);
+      } else {
+        if (playState === 'paused') {
+          sourceToken++;
+          if (playSource) { try { playSource.stop(); } catch(e){} playSource = null; }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          playState = 'stopped';
+          playBtn.textContent = '▶ 再生確認';
+        }
+        pausedPosition = next;
+        updateSeekUI(next);
+      }
+    });
   });
 
   // ---------- 再生位置バーのスクラブ再生 ----------
@@ -3812,10 +4125,12 @@ class PitchShifter {
   function beginScrub() {
     if (isScrubbing) return;
     isScrubbing = true;
-    // 本体の再生は一旦止める(スクラブ音と二重に鳴らないように)
+    // 本体の再生は一旦止める(スクラブ音と二重に鳴らないようにし、paused残留も防ぐ)
     sourceToken++;
     if (playSource) { try { playSource.stop(); } catch (e) {} playSource = null; }
     cancelAnimationFrame(phRAF);
+    playState = 'stopped';
+    playBtn.textContent = '▶ 再生確認';
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     lastGrainPos = -1;
   }
@@ -3853,8 +4168,8 @@ class PitchShifter {
     exportName.value = suggestedFileName();
   }
 
-  saveBtn.addEventListener('click', () => {
-    if (!state.processedBuffer) return;
+  onSafeTap(saveBtn, () => {
+    if (!state.processedBuffer || state.isProcessing) return;
     refreshExportName();
     exportOverlay.classList.add('show');
   });
@@ -3875,8 +4190,10 @@ class PitchShifter {
   }
 
   // 入力欄の中身を整えて、拡張子を付けた最終的なファイル名にする
+  // 末尾の .wav / .mp3 だけ剥がし、「No.2」等のドット入り曲名が削られないようにする
   function finalFileName(ext) {
-    const clean = sanitizeFileName(baseFileName(exportName.value), suggestedFileName());
+    const raw = String(exportName.value || '').trim().replace(/\.(wav|mp3)$/i, '');
+    const clean = sanitizeFileName(raw, suggestedFileName());
     exportName.value = clean; // 整形結果を画面にも反映
     return clean + '.' + ext;
   }
@@ -4013,61 +4330,6 @@ class PitchShifter {
       if (end.length > 0) parts.push(new Uint8Array(end));
       return new Blob(parts, { type: 'audio/mp3' });
     });
-  }
-
-  function encodeWAV(buffer) {
-    const numCh = buffer.numberOfChannels, sampleRate = buffer.sampleRate;
-    const len = buffer.length;
-    const interleaved = new Float32Array(len * numCh);
-    for (let c=0;c<numCh;c++) {
-      const data = buffer.getChannelData(c);
-      for (let i=0;i<len;i++) interleaved[i*numCh+c] = data[i];
-    }
-    const bytesPerSample = 2;
-    const blockAlign = numCh * bytesPerSample;
-    const dataSize = interleaved.length * bytesPerSample;
-    const bufferArr = new ArrayBuffer(44 + dataSize);
-    const view = new DataView(bufferArr);
-    function writeStr(offset, str) { for (let i=0;i<str.length;i++) view.setUint8(offset+i, str.charCodeAt(i)); }
-    writeStr(0,'RIFF'); view.setUint32(4, 36+dataSize, true); writeStr(8,'WAVE');
-    writeStr(12,'fmt '); view.setUint32(16,16,true); view.setUint16(20,1,true);
-    view.setUint16(22,numCh,true); view.setUint32(24,sampleRate,true);
-    view.setUint32(28,sampleRate*blockAlign,true); view.setUint16(32,blockAlign,true); view.setUint16(34,16,true);
-    writeStr(36,'data'); view.setUint32(40,dataSize,true);
-    let off = 44;
-    for (let i=0;i<interleaved.length;i++) {
-      let s = Math.max(-1, Math.min(1, interleaved[i]));
-      view.setInt16(off, s < 0 ? s*0x8000 : s*0x7FFF, true);
-      off += 2;
-    }
-    return new Blob([bufferArr], { type: 'audio/wav' });
-  }
-
-  function encodeMP3(buffer) {
-    const numCh = Math.min(2, buffer.numberOfChannels);
-    const sampleRate = buffer.sampleRate;
-    const len = buffer.length;
-    const toInt16 = (chData) => {
-      const out = new Int16Array(len);
-      for (let i=0;i<len;i++) {
-        const s = Math.max(-1, Math.min(1, chData[i]));
-        out[i] = s < 0 ? s*0x8000 : s*0x7FFF;
-      }
-      return out;
-    };
-    const left = toInt16(buffer.getChannelData(0));
-    const right = numCh > 1 ? toInt16(buffer.getChannelData(1)) : left;
-    const encoder = new lamejs.Mp3Encoder(numCh, sampleRate, 160);
-    const chunkSize = 1152;
-    const parts = [];
-    for (let i=0;i<len;i+=chunkSize) {
-      const l = left.subarray(i, i+chunkSize), r = right.subarray(i, i+chunkSize);
-      const mp3buf = numCh > 1 ? encoder.encodeBuffer(l, r) : encoder.encodeBuffer(l);
-      if (mp3buf.length > 0) parts.push(mp3buf);
-    }
-    const end = encoder.flush();
-    if (end.length > 0) parts.push(end);
-    return new Blob(parts.map(p => new Uint8Array(p)), { type: 'audio/mp3' });
   }
 
   // 前回使った設定を復元して起動する
