@@ -21,22 +21,59 @@
   }
   .app { max-width: 460px; margin: 0 auto; padding-bottom: 100px; }
   .header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 18px 12px; border-bottom: 1px solid #1e2333;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 10px 14px; border-bottom: 1px solid #1e2333;
   }
-  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .brand .logo {
-    font-weight: 800; font-style: italic; font-size: 18px;
+    font-weight: 800; font-style: italic; font-size: 17px;
     background: linear-gradient(90deg, #ff6ec7, #a78bfa);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .badge { font-size: 10px; font-weight: 700; color: #4ade80; border: 1px solid #4ade80; border-radius: 999px; padding: 2px 8px; }
-  .subtitle { font-size: 11px; color: #6d738a; }
+  .badge { font-size: 9.5px; font-weight: 700; color: #4ade80; border: 1px solid #4ade80; border-radius: 999px; padding: 1px 6px; }
+  .subtitle { font-size: 10.5px; color: #6d738a; white-space: nowrap; }
 
-  .empty-state { padding: 46px 24px; text-align: center; }
-  .empty-state .icon { font-size: 48px; margin-bottom: 14px; }
-  .empty-state h2 { font-size: 21px; margin-bottom: 8px; }
-  .empty-state p { font-size: 13px; color: #9096a8; margin-bottom: 22px; }
+  .empty-state { padding: 28px 20px 36px; text-align: center; }
+  .empty-state .icon { font-size: 42px; margin-bottom: 10px; }
+  .empty-state h2 { font-size: 21px; margin-bottom: 6px; }
+  .empty-state p { font-size: 13px; color: #9096a8; margin-bottom: 16px; line-height: 1.6; }
+  .flow-steps {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 0 auto 18px; max-width: 340px;
+  }
+  .flow-item {
+    flex: 1; background: #151827; border: 1px solid #262c47; border-radius: 11px;
+    padding: 8px 4px; font-size: 11px; font-weight: 700; color: #9aa2be;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .flow-item b {
+    width: 20px; height: 20px; border-radius: 50%; background: #232840; color: #cfd2dd;
+    font-size: 11px; display: flex; align-items: center; justify-content: center;
+  }
+  .flow-item.active {
+    background: rgba(255,110,199,0.12); border-color: #ff8ad1; color: #fff;
+  }
+  .flow-item.active b { background: #ff6ec7; color: #12081a; }
+  .flow-arr { color: #4a5170; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .cap-pills {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    margin: 14px auto 0; max-width: 330px;
+  }
+  .cap-pills span {
+    background: #121524; border: 1px solid #232840; border-radius: 999px;
+    padding: 4px 9px; font-size: 10.5px; color: #9ea5bd; font-weight: 700;
+  }
+  .next-guide {
+    margin: 8px 14px 0; padding: 8px 11px; border-radius: 11px;
+    background: linear-gradient(90deg, rgba(255,110,199,0.16), rgba(167,139,250,0.12));
+    border: 1px solid #4a4f82; color: #f2f3f8;
+    font-size: 12px; font-weight: 700; line-height: 1.45;
+  }
+  .next-guide b { color: #ffb3e2; }
+  .next-guide.done {
+    background: #102619; border-color: #2c6b41; color: #d6f9e2;
+  }
+  .next-guide.done b { color: #7de3a8; }
   .step-badge {
     display: inline-block; background: #232840; color: #ffb3e2;
     font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
@@ -61,7 +98,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .file-btn { animation: none; } }
 
-  .card { margin: 10px 14px; background: #151827; border: 1px solid #232840; border-radius: 15px; padding: 12px; }
+  .card { margin: 8px 14px; background: #151827; border: 1px solid #232840; border-radius: 15px; padding: 11px 12px; }
   .section-label { font-size: 15px; font-weight: 800; margin: 14px 14px 8px; color: #f0f1f6; display:flex; align-items:center; gap:7px; }
 
   .wave-wrap { position: relative; }
@@ -143,7 +180,7 @@
     animation: tapFlash 0.4s ease-out forwards;
   }
   @keyframes tapFlash { from { opacity: 0.9; transform: scaleY(1); } to { opacity: 0; transform: scaleY(1.15); } }
-  canvas#wave { width: 100%; height: 132px; display: block; border-radius: 8px; touch-action: pan-y pinch-zoom; }
+  canvas#wave { width: 100%; height: 92px; display: block; border-radius: 8px; touch-action: pan-y pinch-zoom; }
   .time-labels { display: flex; justify-content: space-between; font-size: 10px; color: #6d738a; margin-top: 4px; }
   .compare-note {
     margin-top: 6px; padding: 6px 10px; border-radius: 9px;
@@ -198,7 +235,7 @@
   }
   .fade-row .fade-label span:last-child { color: #ff8ad1; font-variant-numeric: tabular-nums; }
   .btn-cut { background: #4a1220 !important; color: #ffb3c4 !important; flex: 0.75; }
-  .step-tabs { display: flex; gap: 6px; margin: 10px 14px 10px; }
+  .step-tabs { display: flex; gap: 6px; margin: 8px 14px 8px; }
   .step-tabs button {
     flex: 1; min-height: 42px; padding: 6px 4px; border-radius: 11px;
     border: 1px solid #232840; background: #151827; color: #8b91a8;
@@ -262,9 +299,9 @@
   .done-summary .big { font-size: 17px; font-weight: 800; color: #fff; }
   .done-summary .none { color: #6d738a; font-size: 12.5px; }
   .len-preview {
-    margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+    margin-top: 8px; padding: 7px 11px; border-radius: 10px;
     background: #12131f; border: 1px solid #232840;
-    font-size: 12.5px; color: #9096a8; line-height: 1.85;
+    font-size: 12px; color: #9096a8; line-height: 1.6;
     font-variant-numeric: tabular-nums;
   }
   .len-preview .row { display: flex; justify-content: space-between; gap: 10px; }
@@ -342,9 +379,9 @@
   }
   .toast.show { opacity: 1; }
   .help-btn {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1px solid #b91c4c; background: #1c0e16; color: #ff6b8f;
-    font-size: 15px; font-weight: 800; flex-shrink: 0;
+    height: 32px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid #b91c4c; background: #1c0e16; color: #ff8aa8;
+    font-size: 11.5px; font-weight: 800; flex-shrink: 0; white-space: nowrap;
   }
   .help-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.65);
@@ -372,9 +409,9 @@
   .help-step p { font-size: 12.5px; color: #b8bdcf; line-height: 1.8; }
   .help-step p b { color: #ff8ad1; }
   .help-caution p { color: #b8a878; }
-  .home-btn.armed { width: auto; padding: 0 14px; border-radius: 999px; background: #b34700; color: #ffd9b0; font-size: 11px; font-weight: 800; }
+  .home-btn.armed { width: auto; padding: 0 11px; border-radius: 999px; background: #b34700; color: #ffd9b0; font-size: 11px; font-weight: 800; }
   .home-btn {
-    width: 44px; height: 44px; border-radius: 50%;
+    width: 36px; height: 36px; border-radius: 50%;
     border: 1px solid #2a3050; background: #151827; color: #9096a8;
     font-size: 14px; flex-shrink: 0;
   }
@@ -447,10 +484,10 @@
 <div class="app">
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <span class="subtitle">テンポチェンジャー <span style="opacity:0.5;">· v48</span></span>
+    <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+      <span class="subtitle">v49</span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
-      <button class="help-btn" id="helpBtn">?</button>
+      <button class="help-btn" id="helpBtn">📖 使い方</button>
     </div>
   </div>
 
@@ -514,17 +551,28 @@
 
   <div id="emptyState" class="empty-state">
     <div class="icon">🎵</div>
-    <h2>曲を読み込もう！</h2>
-    <p>MP3・WAV・M4A などOK<br>音の高さはそのままで、テンポだけ変えられます</p>
-    <div class="step-badge">STEP 1</div>
+    <h2>テンポチェンジャー</h2>
+    <p>音の高さはそのままで、曲の速さだけ変えられます</p>
+    <div class="flow-steps">
+      <div class="flow-item active"><b>1</b><span>曲を選ぶ</span></div>
+      <span class="flow-arr">›</span>
+      <div class="flow-item"><b>2</b><span>速さを選ぶ</span></div>
+      <span class="flow-arr">›</span>
+      <div class="flow-item"><b>3</b><span>聴いて保存</span></div>
+    </div>
     <label class="file-btn" id="fileBtnLabel">
       <span class="file-btn-emoji">📂</span>
       <span class="file-btn-text">
-        <b>曲のファイルを選ぶ</b>
-        <small>ここをタップしてください</small>
+        <b>① 曲のファイルを選ぶ</b>
+        <small>まずはここをタップ（MP3・WAV・M4Aなど）</small>
       </span>
       <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.caf,.aiff,.flac">
     </label>
+    <div class="cap-pills">
+      <span>⏩ 音程そのまま速さ変更</span>
+      <span>✂️ イントロ・後奏カット</span>
+      <span>🔈 フェード</span>
+    </div>
     <div class="loading-box hidden" id="loadingBox">
       <div class="spinner"></div>
       <span id="loadingText">🎵 曲を読み込んでいます…</span>
@@ -572,6 +620,8 @@
   </div>
 
   <div id="mainUI" class="hidden">
+
+    <div class="next-guide" id="nextGuide">👉 <b>まずやること：</b>下の <b>3%〜15%</b> を押して速さを変えましょう</div>
 
     <div class="card">
       <div class="song-header">
@@ -2049,6 +2099,7 @@ class PitchShifter {
   const homeBtn = el('homeBtn');
   const loadingBox = el('loadingBox');
   const songTitle = el('songTitle'), songMeta = el('songMeta');
+  const nextGuide = el('nextGuide');
   const monoModeToggle = el('monoModeToggle');
   const waveCanvas = el('wave');
   const timeLabels = el('timeLabels');
@@ -2138,8 +2189,61 @@ class PitchShifter {
     return false;
   }
 
+  function updateNextGuide() {
+    if (!nextGuide) return;
+    const s = getTimeVal(startInput), e = getTimeVal(endInput);
+    const hasSpan = !isNaN(s) && !isNaN(e) && e > s;
+    const edited = hasAnyEdit();
+    let html = '', isDone = false;
+    if (currentStep === 2 && scopeMode === 'global') {
+      if (state.globalEdit) {
+        isDone = true;
+        html = '✅ <b>速さを変えました！</b> 下の <b>▶ 再生確認</b> で聴いて、よければ <b>💾 保存する</b> を押しましょう';
+      } else {
+        html = '👉 <b>② 速さを選ぶ：</b> 下の <b>3%〜15%</b> をタップするだけで曲全体の速さが変わります';
+      }
+    } else if (currentStep === 2) {
+      if (hasSpan) {
+        html = '👉 <b>範囲OK！</b> 下の <b>遅く/速く</b> と <b>%</b> を選んで <b>✨ この区間に適用</b> を押しましょう';
+      } else if (state.edits.some(ed => ed.type !== 'cut')) {
+        isDone = true;
+        html = '✅ <b>区間変更ずみ！</b> 下の <b>▶ 再生確認</b> で聴いて <b>💾 保存する</b>（続けて別の区間も追加OK）';
+      } else {
+        html = '👉 <b>一部の区間：</b> 波形を2回タップして範囲（開始→終了）を選んでください';
+      }
+    } else if (currentStep === 3) {
+      if (hasSpan) {
+        html = '👉 <b>範囲OK！</b> 下の <b>🗑 選んだ区間をカット</b> を押すと消せます';
+      } else if (hasCutEdit()) {
+        isDone = true;
+        html = '✅ <b>カットずみ！</b> <b>▶ 再生確認</b> で繋ぎ目を聴いて、よければ <b>💾 保存する</b> へ';
+      } else {
+        html = '👉 <b>カット：</b> 聴きながら「今より前／後をカット」か、波形を2回タップして範囲を選びます';
+      }
+    } else if (currentStep === 4) {
+      if (hasSpan) {
+        html = '👉 <b>範囲OK！</b> 下の <b>フェードイン／アウト</b> を押してください';
+      } else if (state.fades.length > 0) {
+        isDone = true;
+        html = '✅ <b>フェード適用ずみ！</b> <b>▶ 再生確認</b> で聴いて、よければ <b>💾 保存する</b> へ';
+      } else {
+        html = '👉 <b>フェード：</b> 「頭を3秒イン」「終わりを5秒アウト」を押すだけ！（波形タップもOK）';
+      }
+    } else {
+      if (edited) {
+        isDone = true;
+        html = '🎉 <b>できあがり！</b> 下の <b>▶ 再生確認</b> で聴いて <b>💾 保存する</b> で完成です';
+      } else {
+        html = '👉 まだ変更はありません。上の <b>⏩ 速さ</b> タブから編集を始めましょう';
+      }
+    }
+    nextGuide.innerHTML = html;
+    nextGuide.classList.toggle('done', isDone);
+  }
+
   function renderStepMode() {
     renderStepTabs();
+    updateNextGuide();
   }
 
   function goStep(n) {
@@ -2159,6 +2263,7 @@ class PitchShifter {
     updateResetBtnLabel();
     updateFineSummaries();
     renderStepTabs();
+    updateNextGuide();
     if (currentStep === 5) renderDoneSummary();
     if (currentStep === 4) updateFadePreview();
     if (currentStep === 3) updateCutPreview();
@@ -2863,6 +2968,7 @@ class PitchShifter {
     }
     updateTapHint();
     updateFineSummaries();
+    updateNextGuide();
     drawWave(state.audioBuffer);
     updateRegionPreview();
     updateCutPreview();
@@ -2891,8 +2997,8 @@ class PitchShifter {
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', scheduleWaveRedraw);
   }
-  startInput.addEventListener('change', () => { normalizeTimeInput(startInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
-  endInput.addEventListener('change', () => { normalizeTimeInput(endInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
+  startInput.addEventListener('change', () => { normalizeTimeInput(startInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateNextGuide(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
+  endInput.addEventListener('change', () => { normalizeTimeInput(endInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateNextGuide(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
 
   // ---------- トグル/スライダー ----------
   regionToggle.addEventListener('click', (e) => {
@@ -2964,6 +3070,7 @@ class PitchShifter {
     state.selecting = (which === 'start') ? 'end' : 'start';
     updateTapHint();
     updateFineSummaries();
+    updateNextGuide();
     drawWave(buf);
     updateRegionPreview();
     updateCutPreview();
