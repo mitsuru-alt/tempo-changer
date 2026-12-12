@@ -574,7 +574,7 @@
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
     <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-      <span class="subtitle">v51</span>
+      <span class="subtitle">v52</span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
       <button class="help-btn" id="helpBtn">📖 使い方</button>
     </div>
@@ -3670,6 +3670,13 @@ class PitchShifter {
       }
     };
     var st = new SoundTouch();
+    // 高音質設定: 実サンプルレートを反映し、全サンプル精密探索(quickSeek=false)と
+    // 適切な重なり幅(通常12ms / 1.4倍速超は14ms)で音のよれ・うねりを抑える
+    var ovlMs = speed > 1.4 ? 14 : 12;
+    if (st.stretch && typeof st.stretch.setParameters === 'function') {
+      st.stretch.setParameters(sampleRate, 0, 0, ovlMs);
+      st.stretch.quickSeek = false;
+    }
     st.tempo = speed;
     var filter = new SimpleFilter(source, st);
     var outL = new Float32Array(expectedLen - discard);
@@ -3691,7 +3698,7 @@ class PitchShifter {
       var take = Math.min(avail, (expectedLen - discard) - written);
       for (var i=0;i<take;i++) { outL[written+i]=buf[(from+i)*2]; outR[written+i]=buf[(from+i)*2+1]; }
       written += take;
-      if (progressCb && written - lastReport > 220500) { // 約5秒分ごとに報告
+      if (progressCb && written - lastReport > 88200) { // 約2秒分ごとに滑らかに報告
         progressCb(Math.min(0.99, written/Math.max(1, expectedLen - discard)));
         lastReport = written;
       }
@@ -3939,7 +3946,7 @@ class PitchShifter {
       setProcessing(false);
       showToast('処理に時間がかかりすぎたため中断しました。区間を短くするか、もう一度お試しください。');
       worker.terminate();
-    }, 30000);
+    }, 60000);
 
     worker.onerror = (err) => {
       if (myGen !== renderGeneration) { worker.terminate(); return; }
