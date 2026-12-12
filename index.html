@@ -159,15 +159,23 @@
   }
   .ctrl-bar .compare-btn.on { background: #b34700; border-color: transparent; color: #fff4e6; }
   .tap-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+    display: flex; flex-direction: column; gap: 6px;
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
     background: #12131f; border: 1px solid #232840; font-size: 12px; color: #cfd2dd;
   }
+  .tap-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .tap-bar b { color: #ff8ad1; }
   .tap-clear-btn {
     flex-shrink: 0; border: 1px solid #303756; background: #1c2138; color: #b6bccf;
     border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800;
   }
+  .tap-edges { display: flex; gap: 6px; }
+  .tap-edges button {
+    flex: 1; min-height: 36px; padding: 6px 6px; border-radius: 9px;
+    border: 1px solid #324066; background: #18203a; color: #d8e0ff;
+    font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .tap-edges button:active { background: #2d3c70; color: #fff; }
   .loading-box {
     margin: 18px auto 0; max-width: 320px; padding: 14px 16px; border-radius: 14px;
     background: #151827; border: 1px solid #3a4270; color: #7de3a8;
@@ -485,7 +493,7 @@
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
     <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-      <span class="subtitle">v49</span>
+      <span class="subtitle">v50</span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
       <button class="help-btn" id="helpBtn">📖 使い方</button>
     </div>
@@ -645,8 +653,14 @@
       </div>
       <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生中</div>
       <div class="tap-bar hidden" id="tapHint">
-        <span>👆 波形をタップして <b id="tapHintTarget">開始位置</b> を選ぶ</span>
-        <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
+        <div class="tap-bar-top">
+          <span>👆 波形をタップして <b id="tapHintTarget">開始位置</b> を選ぶ</span>
+          <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
+        </div>
+        <div class="tap-edges">
+          <button id="snapStartBtn">⏮ 曲の頭(0:00)を開始に</button>
+          <button id="snapEndBtn">曲の最後を終了に ⏭</button>
+        </div>
       </div>
     </div>
 
@@ -2916,6 +2930,8 @@ class PitchShifter {
     endInput.value = '';
     state.selecting = 'start';
     updateTapHint();
+    updateFineSummaries();
+    updateNextGuide();
     if (state.audioBuffer) drawWave(state.audioBuffer);
     updateRegionPreview();
     updateCutPreview();
@@ -2926,6 +2942,21 @@ class PitchShifter {
       : '選択をクリアしました。波形をタップして開始位置から選び直してください');
   });
 
+  // 0:00(曲の頭)を開始に / 曲の最後を終了に するワンタップボタン(スマホ端タップ対策)
+  onSafeTap(el('snapStartBtn'), () => {
+    if (!state.audioBuffer) return;
+    const t = (!compareOriginal && isCutTime(0)) ? uncutBounds().head : 0;
+    const v = applyTimeChange('start', t);
+    showToast('⏮ 開始を ' + fmtTime(v) + ' にしました。次に終了位置を選んでください');
+  });
+  onSafeTap(el('snapEndBtn'), () => {
+    const buf = state.audioBuffer;
+    if (!buf) return;
+    const t = (!compareOriginal && isCutTime(Math.max(0, buf.duration - 0.01))) ? uncutBounds().tail : buf.duration;
+    const v = applyTimeChange('end', t);
+    showToast('⏭ 終了を ' + fmtTime(v) + '（曲の最後）にしました');
+  });
+
   // 波形のタップ処理。clickイベントはピンチズーム/スクロールの直後にiOSが
   // 握りつぶすことがあるので、ポインタの押し離しから自前でタップを判定する。
   function handleWaveTap(clientX) {
@@ -2934,13 +2965,16 @@ class PitchShifter {
     const rect = waveCanvas.getBoundingClientRect(); // ズーム後も必ず取り直す
     if (!rect.width) return;
     const clickX = Math.max(0, Math.min(rect.width, clientX - rect.left));
-    const ratio = clickX / rect.width;
+    let ratio = clickX / rect.width;
+    // スマホで端ギリギリを狙いやすいよう、左端/右端3%以内は0:00/曲末へ吸着させる
+    if (ratio <= 0.03) ratio = 0;
+    else if (ratio >= 0.97) ratio = 1;
     const t = Math.max(0, Math.min(state.audioBuffer.duration, ratio * state.audioBuffer.duration));
 
     // カット済みの部分はもう無いので選べない(「選択をやり直す」で戻せる)
     if (isCutTime(t) && !compareOriginal) {
       showToast(currentStep === 3
-        ? 'そこはカット済みです。戻したいときは「選択をやり直す」を押してください'
+        ? 'そこはカット済みです。戻したいときは「カットを戻す」を押してください'
         : 'そこはカット済みの部分なので選べません', 4000);
       return;
     }
@@ -2948,7 +2982,7 @@ class PitchShifter {
     // 即座に光るフラッシュ(タップ位置がすぐ分かるように)
     const flash = document.createElement('div');
     flash.className = 'tap-flash';
-    flash.style.left = (clickX / rect.width * 100) + '%';
+    flash.style.left = (ratio * 100) + '%';
     document.querySelector('.wave-wrap').appendChild(flash);
     setTimeout(() => flash.remove(), 420);
 
