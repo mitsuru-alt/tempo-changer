@@ -18,8 +18,12 @@
     background: #0b0e17;
     color: #e8e9ee;
     min-height: 100vh;
+    min-height: 100dvh;
   }
-  .app { max-width: 460px; margin: 0 auto; padding-bottom: 100px; }
+  .app {
+    max-width: 460px; margin: 0 auto; padding-bottom: 92px;
+    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  }
   .header {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     padding: 10px 14px; border-bottom: 1px solid #1e2333;
@@ -355,8 +359,9 @@
   .footer-bar {
     position: fixed; bottom: 0; left: 0; right: 0;
     max-width: 460px; margin: 0 auto;
-    display: flex; gap: 8px; padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
-    background: #10131f; border-top: 1px solid #1e2333;
+    display: flex; gap: 8px;
+    padding: 10px max(14px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    background: #10131f; border-top: 1px solid #1e2333; z-index: 20;
   }
   .footer-bar button { flex: 1; border: none; border-radius: 12px; padding: 12px 0; font-weight: 800; font-size: 13px; }
   .btn-play { background: #22c55e; color: #06210f; }
@@ -470,21 +475,97 @@
   .export-name-field .ext { font-size: 13px; color: #6d738a; font-weight: 700; flex-shrink: 0; }
   .export-name-hint { font-size: 11px; color: #6d738a; margin-top: 7px; line-height: 1.5; }
 
-  /* ---------- 横向き(landscape)対応 ---------- */
-  @media (orientation: landscape) {
-    .app { max-width: 680px; }
-    .empty-state { padding: 24px 24px; }
-    .card { padding: 10px 14px; margin: 8px 14px; }
-    canvas#wave { height: 105px; }
-    .section-label { margin: 10px 14px 6px; }
-    .copyright-note { margin: 0 14px 82px; }
-    .footer-bar { padding: 8px 18px calc(8px + env(safe-area-inset-bottom)); }
-    .applied-list { margin: 0 14px 10px; }
+  /* ---------- iPhone Duo（アウター・インナー・見開き2画面・折り目回避）＆横向き対応 ---------- */
+  .duo-layout { display: block; }
+  .duo-left, .duo-right { min-width: 0; }
+
+  /* アウターディスプレイ縦(382×580) / Split View(385×571) のような高さが短い縦画面 */
+  @media (max-width: 619px) and (max-height: 640px) {
+    .empty-state { padding: 14px 16px 24px; }
+    .empty-state .icon { font-size: 32px; margin-bottom: 6px; }
+    .empty-state h2 { font-size: 19px; }
+    .empty-state p { margin-bottom: 10px; font-size: 12px; }
+    .flow-steps { margin-bottom: 12px; }
+    .file-btn { padding: 15px 18px; }
+    .cap-pills { margin-top: 10px; }
+    .empty-extras { margin-top: 12px; }
+  }
+
+  /* 閉じた状態・横向きなど幅広かつ背が低い画面(例: 594×368) */
+  @media (orientation: landscape) and (max-width: 819px) {
+    .app, .footer-bar { max-width: 680px; }
+    .empty-state { padding: 14px 20px; }
+    .card { padding: 9px 12px; margin: 6px 14px; }
+    canvas#wave { height: 84px; }
+    .copyright-note { margin: 0 14px 76px; }
+    .footer-bar { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   }
   @media (orientation: landscape) and (max-height: 420px) {
-    .header { padding: 8px 18px 6px; }
+    .header { padding: 7px 14px; }
     .time-inputs { margin-bottom: 8px; }
-    .status-bar { margin: 0 18px 10px; }
+    .status-bar { margin: 0 14px 8px; }
+  }
+
+  /* iPhone Duo 開いた状態・縦(7.6インチ / Safari CSS幅 669×867) */
+  @media (min-width: 620px) and (max-width: 819px) {
+    .app, .footer-bar { max-width: 660px; }
+    .help-panel { max-width: 560px; }
+    canvas#wave { height: 144px; }
+    .next-guide { font-size: 13px; padding: 10px 14px; }
+    .step-tabs button { min-height: 46px; font-size: 13px; }
+    .pct-presets button { min-height: 48px; font-size: 15px; }
+    .empty-state { padding: 48px 28px; }
+    .flow-steps { max-width: 440px; }
+    .file-btn, .empty-extras { max-width: 380px; }
+  }
+
+  /* iPhone Duo 開いた状態・横 / 見開き2画面(Safari CSS幅 820〜951×585) */
+  @media (min-width: 820px) {
+    .app, .footer-bar { max-width: 960px; }
+    .help-panel { max-width: 580px; }
+    .duo-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      align-items: start; padding: 10px 14px 0;
+    }
+    .duo-left { position: sticky; top: 8px; }
+    .duo-left .next-guide { margin: 0 0 8px; }
+    .duo-left .card, .duo-right .card { margin: 0 0 10px; }
+    .duo-right .step-tabs { margin: 0 0 8px; }
+    .duo-right .scope-toggle { margin: 0 0 8px; }
+    .duo-right .applied-list { margin: 0 0 10px; }
+    .duo-right .status-bar { margin: 0 0 10px; }
+    canvas#wave { height: 170px; }
+    .pitch-note { margin: 8px 14px 6px; }
+    .copyright-note { margin: 0 14px 80px; }
+    .footer-bar { justify-content: center; }
+    .footer-bar button { max-width: 220px; }
+    .empty-state { padding: 36px 24px; }
+    .flow-steps { max-width: 460px; }
+    .file-btn, .empty-extras { max-width: 400px; }
+  }
+
+  /* 折りたたみCSS Viewport Segments API対応時: 物理ヒンジ(折り目)を確実に避けて左右2分割 */
+  @media (horizontal-viewport-segments: 2) {
+    .app, .footer-bar { max-width: 100%; }
+    .duo-layout {
+      display: grid;
+      grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+      column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+      align-items: start; padding: 8px 0 0;
+    }
+    .duo-left { padding: 0 12px; }
+    .duo-right { padding: 0 12px; }
+  }
+
+  /* 半折り(卓上/フレックスモード): 上半分に波形、下半分に操作盤 */
+  @media (device-posture: folded) and (vertical-viewport-segments: 2) {
+    .duo-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: env(viewport-segment-height 0 0) auto;
+      row-gap: calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0));
+    }
+    .duo-left { position: static; }
   }
 </style>
 </head>
@@ -493,7 +574,7 @@
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
     <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-      <span class="subtitle">v50</span>
+      <span class="subtitle">v51</span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
       <button class="help-btn" id="helpBtn">📖 使い方</button>
     </div>
@@ -628,43 +709,46 @@
   </div>
 
   <div id="mainUI" class="hidden">
+    <div class="duo-layout">
+      <div class="duo-left">
+        <div class="next-guide" id="nextGuide">👉 <b>まずやること：</b>下の <b>3%〜15%</b> を押して速さを変えましょう</div>
 
-    <div class="next-guide" id="nextGuide">👉 <b>まずやること：</b>下の <b>3%〜15%</b> を押して速さを変えましょう</div>
-
-    <div class="card">
-      <div class="song-header">
-        <div class="song-title" id="songTitle">🎵 曲名</div>
-        <div class="song-meta" id="songMeta">0:00.0</div>
-      </div>
-      <div class="wave-wrap">
-        <canvas id="wave"></canvas>
-        <div class="playhead-line" id="playheadLine"></div>
-      </div>
-      <div class="time-labels" id="timeLabels"></div>
-      <div class="seek-row">
-        <div class="seek-track"><div class="seek-fill" id="seekFill"></div></div>
-        <input type="range" id="seekBar" min="0" max="1000" value="0" step="10">
-      </div>
-      <div class="seek-time" id="seekTimeLabel">0:00.0 / 0:00.0</div>
-      <div class="ctrl-bar">
-        <button id="jumpBackBtn" data-jump="-3">↺ −3秒</button>
-        <button id="jumpFwdBtn" data-jump="3">＋3秒 ↻</button>
-        <button class="compare-btn hidden" id="compareBtn">🔄 元の音と比較</button>
-      </div>
-      <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生中</div>
-      <div class="tap-bar hidden" id="tapHint">
-        <div class="tap-bar-top">
-          <span>👆 波形をタップして <b id="tapHintTarget">開始位置</b> を選ぶ</span>
-          <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
+        <div class="card">
+          <div class="song-header">
+            <div class="song-title" id="songTitle">🎵 曲名</div>
+            <div class="song-meta" id="songMeta">0:00.0</div>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="wave"></canvas>
+            <div class="playhead-line" id="playheadLine"></div>
+          </div>
+          <div class="time-labels" id="timeLabels"></div>
+          <div class="seek-row">
+            <div class="seek-track"><div class="seek-fill" id="seekFill"></div></div>
+            <input type="range" id="seekBar" min="0" max="1000" value="0" step="10">
+          </div>
+          <div class="seek-time" id="seekTimeLabel">0:00.0 / 0:00.0</div>
+          <div class="ctrl-bar">
+            <button id="jumpBackBtn" data-jump="-3">↺ −3秒</button>
+            <button id="jumpFwdBtn" data-jump="3">＋3秒 ↻</button>
+            <button class="compare-btn hidden" id="compareBtn">🔄 元の音と比較</button>
+          </div>
+          <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生中</div>
+          <div class="tap-bar hidden" id="tapHint">
+            <div class="tap-bar-top">
+              <span>👆 波形をタップして <b id="tapHintTarget">開始位置</b> を選ぶ</span>
+              <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
+            </div>
+            <div class="tap-edges">
+              <button id="snapStartBtn">⏮ 曲の頭(0:00)を開始に</button>
+              <button id="snapEndBtn">曲の最後を終了に ⏭</button>
+            </div>
+          </div>
         </div>
-        <div class="tap-edges">
-          <button id="snapStartBtn">⏮ 曲の頭(0:00)を開始に</button>
-          <button id="snapEndBtn">曲の最後を終了に ⏭</button>
-        </div>
       </div>
-    </div>
 
-    <div class="step-tabs" id="stepBar"></div>
+      <div class="duo-right">
+        <div class="step-tabs" id="stepBar"></div>
 
     <div id="regionPicker" class="hidden">
       <div class="time-inputs">
@@ -794,6 +878,8 @@
     <div id="appliedList" class="applied-list"></div>
 
     <div class="status-bar" id="statusBar"><div class="spinner"></div><span id="statusText">処理中...</span></div>
+      </div>
+    </div>
 
     <div class="pitch-note"><span class="dot"></span> 音程はどの変更でも保持されます(SoundTouch音声エンジン使用/LGPL-2.1)</div>
     <div class="copyright-note">⚠️ 編集した音源は私的利用の範囲でお使いください。市販音源を発表会・公演・配信などで使用する場合は、事前に必要な許諾(著作権・原盤権等)をご確認ください。音源はサーバーに送信されず、すべてお使いの端末内で処理されます。</div>
@@ -2783,7 +2869,7 @@ class PitchShifter {
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const data = buffer.getChannelData(0);
-    const barCount = Math.max(60, Math.min(160, Math.round(cssWidth / 3)));
+    const barCount = Math.max(60, Math.min(240, Math.round(cssWidth / 3)));
     const step = Math.max(1, Math.floor(data.length / barCount));
     ctx.clearRect(0,0,cssWidth,cssHeight);
     const barW = cssWidth / barCount;
@@ -3011,25 +3097,32 @@ class PitchShifter {
 
   onSafeTap(waveCanvas, (e) => handleWaveTap(e.clientX));
 
-  // 画面サイズ・ズーム倍率が変わったら波形を描き直す(ぼやけ防止)
+  // 画面サイズ・ズーム倍率・折りたたみ開閉(iPhone Duo等)が変わったら波形を描き直す
   let redrawTimer = null;
+  function redrawWaveAndSeek() {
+    if (state.audioBuffer && !mainUI.classList.contains('hidden')) {
+      drawWave(state.audioBuffer);
+      const curBuf = typeof playBuffer === 'function' ? playBuffer() : state.processedBuffer;
+      if (typeof setSeekFill === 'function' && curBuf) {
+        const pos = parseFloat(seekBar.value) / 1000 || 0;
+        setSeekFill(curBuf.duration > 0 ? pos / curBuf.duration : 0);
+      }
+    }
+  }
   function scheduleWaveRedraw() {
     clearTimeout(redrawTimer);
-    redrawTimer = setTimeout(() => {
-      if (state.audioBuffer && !mainUI.classList.contains('hidden')) {
-        drawWave(state.audioBuffer);
-        // バーの塗りはピクセル指定なので、幅が変わったら引き直す
-        if (typeof setSeekFill === 'function' && state.processedBuffer) {
-          const pos = parseFloat(seekBar.value) / 1000 || 0;
-          setSeekFill(state.processedBuffer.duration > 0 ? pos / state.processedBuffer.duration : 0);
-        }
-      }
-    }, 180);
+    redrawTimer = setTimeout(redrawWaveAndSeek, 80);
   }
   window.addEventListener('resize', scheduleWaveRedraw);
   window.addEventListener('orientationchange', scheduleWaveRedraw);
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', scheduleWaveRedraw);
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(scheduleWaveRedraw).observe(waveCanvas);
+  }
+  if (navigator.devicePosture && navigator.devicePosture.addEventListener) {
+    navigator.devicePosture.addEventListener('change', scheduleWaveRedraw);
   }
   startInput.addEventListener('change', () => { normalizeTimeInput(startInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateNextGuide(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
   endInput.addEventListener('change', () => { normalizeTimeInput(endInput); if (state.audioBuffer) drawWave(state.audioBuffer); updateFineSummaries(); updateNextGuide(); updateRegionPreview(); updateCutPreview(); updateFadePreview(); });
