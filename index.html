@@ -162,24 +162,42 @@
     background: #1a1f36; border-color: #3a4270;
   }
   .ctrl-bar .compare-btn.on { background: #b34700; border-color: transparent; color: #fff4e6; }
-  .tap-bar {
-    display: flex; flex-direction: column; gap: 6px;
-    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-    background: #12131f; border: 1px solid #232840; font-size: 12px; color: #cfd2dd;
+  .region-bar {
+    display: flex; flex-direction: column; gap: 7px;
+    margin-bottom: 10px; padding: 9px 10px; border-radius: 11px;
+    background: #101322; border: 1px solid #262d4a; font-size: 11.5px; color: #cfd2dd;
   }
-  .tap-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .tap-bar b { color: #ff8ad1; }
+  .tap-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .region-bar b { color: #ff8ad1; }
   .tap-clear-btn {
     flex-shrink: 0; border: 1px solid #303756; background: #1c2138; color: #b6bccf;
-    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800;
+    border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 800;
   }
-  .tap-edges { display: flex; gap: 6px; }
+  .tap-edges { display: flex; gap: 5px; }
   .tap-edges button {
-    flex: 1; min-height: 36px; padding: 6px 6px; border-radius: 9px;
+    flex: 0.92; min-height: 36px; padding: 5px 4px; border-radius: 9px;
     border: 1px solid #324066; background: #18203a; color: #d8e0ff;
-    font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .tap-edges button.cue-auto {
+    flex: 1.3; border-color: #3a5a38; background: #162616; color: #a8f0a0;
   }
   .tap-edges button:active { background: #2d3c70; color: #fff; }
+  .tap-edges button.cue-auto:active { background: #264824; color: #eaffea; }
+  .time-inputs.compact { margin-bottom: 0; gap: 6px; }
+  .time-inputs.compact .time-box { padding: 5px 6px; border-radius: 9px; }
+  .time-inputs.compact .lbl { font-size: 10px; margin-bottom: 3px; }
+  .time-edit-line { display: flex; align-items: center; gap: 3px; }
+  .time-edit-line button {
+    width: 28px; height: 30px; flex-shrink: 0; border-radius: 7px;
+    border: 1px solid #2a3050; background: #1a1f35; color: #cfd2dd;
+    font-size: 15px; font-weight: 800; line-height: 1;
+  }
+  .time-edit-line button:active { background: #3730a6; color: #fff; }
+  .time-edit-line input {
+    flex: 1; min-width: 0; background: transparent; border: none; color: #e8e9ee;
+    font-size: 13.5px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
+  }
   .loading-box {
     margin: 18px auto 0; max-width: 320px; padding: 14px 16px; border-radius: 14px;
     background: #151827; border: 1px solid #3a4270; color: #7de3a8;
@@ -574,7 +592,7 @@
   <div class="header">
     <div class="brand"><span class="logo">mDANCE</span><span class="badge">FREE</span></div>
     <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-      <span class="subtitle">v52</span>
+      <span class="subtitle">v53</span>
       <button class="home-btn hidden" id="homeBtn" title="曲選択に戻る">🏠</button>
       <button class="help-btn" id="helpBtn">📖 使い方</button>
     </div>
@@ -595,7 +613,7 @@
         <div class="help-step">
           <div class="help-step-title">⏩ 速さ（曲全体 / 一部の区間）</div>
           <p><b>🌍 曲全体</b>…<b>元 / 3% / 5% / 8% / 10% / 15%</b> を押すだけで即反映されます。スライダーも指を離すとすぐ反映されます🎚️<br>
-          <b>✂️ 一部の区間</b>…波形をタップ（1回目=開始、2回目=終了）して適用。0.1秒単位の細かい調整や「再生位置でセット」は下の<b>「🔧 細かく調整」</b>から開けます。</p>
+          <b>✂️ 一部の区間</b>…波形をタップ、または再生バーで位置を合わせて<b>「📍 再生位置を開始に／終了に」</b>を押します。選んだあとに出てくる <b>− / +</b> で 0.1 秒単位の微調整もできます。</p>
         </div>
         <div class="help-step">
           <div class="help-step-title">3️⃣ 区間だけカットしますか? ✂️</div>
@@ -734,45 +752,40 @@
             <button class="compare-btn hidden" id="compareBtn">🔄 元の音と比較</button>
           </div>
           <div class="compare-note hidden" id="compareNote">🔙 いまは「変更前」の音を再生中</div>
-          <div class="tap-bar hidden" id="tapHint">
-            <div class="tap-bar-top">
-              <span>👆 波形をタップして <b id="tapHintTarget">開始位置</b> を選ぶ</span>
-              <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
-            </div>
-            <div class="tap-edges">
-              <button id="snapStartBtn">⏮ 曲の頭(0:00)を開始に</button>
-              <button id="snapEndBtn">曲の最後を終了に ⏭</button>
-            </div>
-          </div>
         </div>
       </div>
 
       <div class="duo-right">
         <div class="step-tabs" id="stepBar"></div>
 
-    <div id="regionPicker" class="hidden">
-      <div class="time-inputs">
+    <div class="region-bar hidden" id="regionBar">
+      <div class="tap-bar-top">
+        <span>👆 波形タップ／再生バーで <b id="tapHintTarget">開始位置</b> を選ぶ</span>
+        <button class="tap-clear-btn" id="resetSelectionBtn">やり直す</button>
+      </div>
+      <div class="tap-edges">
+        <button id="snapStartBtn">⏮ 0:00を開始</button>
+        <button id="cueAutoBtn" class="cue-auto">📍 再生位置を開始に</button>
+        <button id="snapEndBtn">最後を終了 ⏭</button>
+      </div>
+      <div class="time-inputs compact hidden" id="timeAdjustRow">
         <div class="time-box">
           <div class="lbl">開始</div>
-          <input type="text" id="startInput" inputmode="text" autocomplete="off" placeholder="0:00.0">
-          <div class="nudge-row">
-            <button data-nudge="start" data-d="-0.1">−0.1</button>
-            <button data-nudge="start" data-d="0.1">+0.1</button>
+          <div class="time-edit-line">
+            <button data-nudge="start" data-d="-0.1">−</button>
+            <input type="text" id="startInput" inputmode="text" autocomplete="off" placeholder="0:00.0">
+            <button data-nudge="start" data-d="0.1">+</button>
           </div>
         </div>
         <span class="arrow">→</span>
         <div class="time-box">
           <div class="lbl">終了</div>
-          <input type="text" id="endInput" inputmode="text" autocomplete="off" placeholder="0:00.0">
-          <div class="nudge-row">
-            <button data-nudge="end" data-d="-0.1">−0.1</button>
-            <button data-nudge="end" data-d="0.1">+0.1</button>
+          <div class="time-edit-line">
+            <button data-nudge="end" data-d="-0.1">−</button>
+            <input type="text" id="endInput" inputmode="text" autocomplete="off" placeholder="0:00.0">
+            <button data-nudge="end" data-d="0.1">+</button>
           </div>
         </div>
-      </div>
-      <div class="cue-row" style="margin-bottom:0;">
-        <button data-cue="start"><b>⏱ 再生位置を開始に</b><small>聴きながら押す</small></button>
-        <button data-cue="end"><b>⏱ 再生位置を終了に</b><small>聴きながら押す</small></button>
       </div>
     </div>
 
@@ -807,6 +820,7 @@
       </div>
 
       <div class="card hidden" id="scopeRegion">
+        <div class="step-slot" data-slot="2"></div>
         <div class="pct-row">
           <div class="pct-toggle" id="regionToggle">
             <button class="active slow" data-dir="slow">遅く</button>
@@ -821,10 +835,6 @@
         </div>
         <div class="len-preview" id="regionPreview"></div>
         <button class="apply-btn" id="applyRegionBtn">✨ この区間に適用</button>
-        <details class="fine-details" data-fine="2">
-          <summary><span class="fine-lbl">🔧 0.1秒単位で細かく調整・再生位置からセット</span></summary>
-          <div class="fine-body"><div class="step-slot" data-slot="2"></div></div>
-        </details>
         <details class="subtle-details" id="regionExtendDetails">
           <summary>⚙️ 16%より大きく変える（最大50%）</summary>
           <div class="subtle-body">
@@ -837,21 +847,19 @@
 
     <div class="step-card hidden" id="step3">
       <div class="card">
+        <div class="step-slot" data-slot="3"></div>
         <div class="quick-row">
           <button id="quickCutBeforeBtn" data-quick-cut="before">◀ 今より前をカット<small>イントロ消し</small></button>
           <button id="quickCutAfterBtn" data-quick-cut="after">今より後をカット ▶<small>後奏消し</small></button>
         </div>
         <div class="len-preview" id="cutPreview" style="margin-top:0;"></div>
         <button class="apply-btn btn-cut" id="cutRegionBtn">🗑 選んだ区間をカット</button>
-        <details class="fine-details" data-fine="3">
-          <summary><span class="fine-lbl">🔧 0.1秒単位で細かく調整・再生位置からセット</span></summary>
-          <div class="fine-body"><div class="step-slot" data-slot="3"></div></div>
-        </details>
       </div>
     </div>
 
     <div class="step-card hidden" id="step4">
       <div class="card">
+        <div class="step-slot" data-slot="4"></div>
         <div class="quick-row">
           <button id="quickFadeInBtn" data-quick-fade="in3">🔈 頭を3秒イン<small>自然に始める</small></button>
           <button id="quickFadeOutBtn" data-quick-fade="out5">🔉 終わりを5秒アウト<small>自然に終える</small></button>
@@ -861,10 +869,6 @@
           <button class="apply-btn btn-fadein" id="fadeInBtn">🔈 選んだ区間で<br>フェードイン</button>
           <button class="apply-btn btn-fadeout" id="fadeOutBtn">🔉 選んだ区間で<br>フェードアウト</button>
         </div>
-        <details class="fine-details" data-fine="4">
-          <summary><span class="fine-lbl">🔧 好きな区間・0.1秒単位で細かく調整</span></summary>
-          <div class="fine-body"><div class="step-slot" data-slot="4"></div></div>
-        </details>
       </div>
     </div>
 
@@ -2227,17 +2231,18 @@ class PitchShifter {
     return mono;
   }
 
-  const tapHint = el('tapHint');
   const stepBar = el('stepBar');
-  const regionPicker = el('regionPicker');
+  const regionBar = el('regionBar');
+  const timeAdjustRow = el('timeAdjustRow');
+  const cueAutoBtn = el('cueAutoBtn');
   const FIRST_STEP = 2, LAST_STEP = 5;
   let currentStep = FIRST_STEP;
 
-  // 区間を選ぶ操作盤は1つだけ作って、いま表示しているステップに move する
+  // 区間を選ぶ操作バーは1つだけ作って、いま表示しているタブのカード先頭(4タブの下)へ move する
   function mountRegionPicker(step) {
     const slot = document.querySelector('.step-slot[data-slot="' + step + '"]');
-    if (slot && regionPicker.parentNode !== slot) slot.appendChild(regionPicker);
-    regionPicker.classList.toggle('hidden', !slot);
+    if (slot && regionBar.parentNode !== slot) slot.appendChild(regionBar);
+    regionBar.classList.toggle('hidden', !slot);
   }
 
   const STEP_META = [
@@ -2273,13 +2278,9 @@ class PitchShifter {
   }
 
   function updateFineSummaries() {
-    const s = getTimeVal(startInput), e = getTimeVal(endInput);
-    const hasSpan = !isNaN(s) && !isNaN(e) && e > s;
-    document.querySelectorAll('.fine-details .fine-lbl').forEach(lbl => {
-      lbl.textContent = hasSpan
-        ? '🔧 細かく調整（選択中: ' + fmtTime(s) + '〜' + fmtTime(e) + '）'
-        : '🔧 0.1秒単位で細かく調整・再生位置からセット';
-    });
+    if (!timeAdjustRow) return;
+    const hasAny = !isNaN(getTimeVal(startInput)) || !isNaN(getTimeVal(endInput));
+    timeAdjustRow.classList.toggle('hidden', !hasAny);
   }
 
   function stepHasEdit(n) {
@@ -2359,7 +2360,6 @@ class PitchShifter {
     }
     const usesRegion = regionStepActive();
     mountRegionPicker(usesRegion ? currentStep : null);
-    tapHint.classList.toggle('hidden', !usesRegion);
     updateResetBtnLabel();
     updateFineSummaries();
     renderStepTabs();
@@ -2994,7 +2994,9 @@ class PitchShifter {
   const resetSelectionBtn = el('resetSelectionBtn');
 
   function updateTapHint() {
-    tapHintTarget.textContent = state.selecting === 'start' ? '開始位置' : '終了位置';
+    const isStart = state.selecting === 'start';
+    tapHintTarget.textContent = isStart ? '開始位置' : '終了位置';
+    if (cueAutoBtn) cueAutoBtn.textContent = isStart ? '📍 再生位置を開始に' : '📍 再生位置を終了に';
   }
   // カットのステップでは、やり直すとカットも元通りになる(波形が戻る)ことを
   // ボタンの文字にも出しておく。押してから気づく、を無くすため。
@@ -3209,13 +3211,29 @@ class PitchShifter {
   function setCueFromPlayhead(which) {
     if (!state.audioBuffer) return;
     const tProc = currentSeekOrPlayPosition();
-    const v = applyTimeChange(which, processedToOriginal(tProc));
+    const tOrig = processedToOriginal(tProc);
+    if (which === 'end') {
+      const sv = getTimeVal(startInput);
+      if (!isNaN(sv) && tOrig < sv) {
+        setTimeVal(startInput, tOrig);
+        setTimeVal(endInput, sv);
+        state.selecting = 'start';
+        updateTapHint();
+        updateFineSummaries();
+        updateNextGuide();
+        drawWave(state.audioBuffer);
+        updateRegionPreview();
+        updateCutPreview();
+        updateFadePreview();
+        showToast('開始と終了を ' + fmtTime(tOrig) + '〜' + fmtTime(sv) + ' にしました');
+        return;
+      }
+    }
+    const v = applyTimeChange(which, tOrig);
     const names = { start: '開始', end: '終了' };
     showToast(names[which] + 'を ' + fmtTime(v) + ' にしました');
   }
-  document.querySelectorAll('[data-cue]').forEach(function (btn) {
-    onSafeTap(btn, function () { setCueFromPlayhead(btn.dataset.cue); });
-  });
+  if (cueAutoBtn) onSafeTap(cueAutoBtn, function () { setCueFromPlayhead(state.selecting); });
 
   // 0.1秒ずつ動かす。押しっぱなしで連続して動く。
   function nudgeTime(which, delta) {
@@ -3339,7 +3357,6 @@ class PitchShifter {
 
   function resetStepUI() {
     startInput.value = ''; endInput.value = '';
-    document.querySelectorAll('.fine-details').forEach(d => { d.open = false; });
     updateFineSummaries();
   }
 
